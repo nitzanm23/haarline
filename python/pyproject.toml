@@ -16,7 +16,7 @@ dependencies = ["numpy>=1.26"]
 [project.optional-dependencies]
 # Reading files and finding faces, for the command line and the notebook. OpenCV 5 no longer has
 # CascadeClassifier, so detection stays on OpenCV 4.
-full = ["opencv-python-headless>=4.10,<5", "pillow>=10.4"]
+full = ["opencv-python-headless>=4.10,<6", "pillow>=10.4"]
 dev = [
   "haarline[full]",
   "pytest>=8",
