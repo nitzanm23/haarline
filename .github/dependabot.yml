@@ -16,7 +16,8 @@ updates:
       # Node types follow the Node version the project runs on (.nvmrc), not the newest Node.
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
-      # Pyodide and the NumPy wheel in scripts/prepare-python.mjs are updated together, by hand.
+      # Pyodide and its NumPy and OpenCV wheels (scripts/prepare-python.mjs) are updated together,
+      # by hand.
       - dependency-name: "pyodide"
   - package-ecosystem: pip
     directory: /python
@@ -25,6 +26,10 @@ updates:
     groups:
       pip:
         patterns: ["*"]
+    ignore:
+      # OpenCV 5 removed CascadeClassifier, which detect.py needs, so [full] stays on OpenCV 4.
+      - dependency-name: "opencv-python-headless"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
