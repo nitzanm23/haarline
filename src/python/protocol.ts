@@ -22,7 +22,12 @@ export interface Job extends Pixels {
 }
 
 /** One cascade OpenCV tried: its file name, how many faces it found, and the time it took */
-export type Attempt = [cascade: string, found: number, ms: number];
+export type Attempt = [
+  cascade: string,
+  found: number,
+  hits: number,
+  ms: number,
+];
 
 export interface Detection {
   boxes: BoxTuple[];

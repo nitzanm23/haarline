@@ -19,7 +19,7 @@ SAMPLES = Path(__file__).parents[2] / "samples"
         ("dog.jpg", "haarcascade_frontalcatface_extended.xml", (424, 288)),
         ("cat.jpg", "haarcascade_frontalcatface.xml", (427, 347)),
         ("person.jpg", "haarcascade_frontalface_default.xml", (442, 597)),
-        ("astronaut.jpg", "haarcascade_frontalcatface.xml", (429, 398)),
+        ("astronaut.jpg", "haarcascade_frontalface_default.xml", (435, 435)),
     ],
 )
 def test_each_sample_face_is_found_once_by_the_expected_cascade(
@@ -86,14 +86,17 @@ def test_compare_times_both_versions_and_checks_they_match() -> None:
     assert same and loop_ms > array_ms > 0
 
 
-def test_every_cascade_tried_is_logged_in_order() -> None:
-    found = detect_faces(load_image(SAMPLES / "person.jpg"))
-    names = [attempt.cascade for attempt in found.attempts]
-    assert names == list(CASCADES[: names.index(found.cascade or "") + 1])
-    assert [attempt.found for attempt in found.attempts][-1] == 1
+def test_all_four_cascades_run_and_the_strongest_face_wins() -> None:
+    # In the astronaut photo every cascade finds something, and the human face is the strongest
+    found = detect_faces(load_image(SAMPLES / "astronaut.jpg"))
+    assert [attempt.cascade for attempt in found.attempts] == list(CASCADES)
+    assert all(attempt.found >= 1 for attempt in found.attempts)
+    winner = max(found.attempts, key=lambda attempt: attempt.hits)
+    assert found.cascade == winner.cascade == "haarcascade_frontalface_default.xml"
     assert all(attempt.ms >= 0 for attempt in found.attempts)
     nothing = detect_faces(load_image(FIXTURES / "paws.jpg"))
     assert [attempt.cascade for attempt in nothing.attempts] == list(CASCADES)
+    assert all(attempt.found == attempt.hits == 0 for attempt in nothing.attempts)
 
 
 def test_canvas_pixels_can_be_searched_for_faces() -> None:

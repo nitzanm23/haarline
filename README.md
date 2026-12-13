@@ -53,7 +53,7 @@ The project is a Python package with a notebook at its heart. The [notebook](not
 ## 🧭 How It Works
 
 1. Choose one of the four sample photos, **Upload a photo**, or **Use the camera**. Python starts in the page while the photo loads.
-2. OpenCV searches the photo. The magenta corners hunt over it like a camera finding focus, and the list under **Faces** shows each cascade as it is tried: how many faces it found and how long it took. The first cascade that finds anything wins.
+2. OpenCV searches the photo. The magenta corners hunt over it like a camera finding focus, and the list under **Faces** shows all four cascades: how many hits the strongest face of each collected, and how long it took. The face with the most hits wins.
 3. When no cascade finds a face, the page says so and puts a dashed box in the middle. Drag on the photo to draw a box, drag a box to move it, or drag its corner to resize it. **Add a box** adds another one, and the **×** on a box, or Delete, removes it.
 4. Under **Change**, choose the background or the face, then choose an **Effect** and its strength. Drag the white line, or the **Before and after** slider, to compare. **Download PNG** saves the result.
 5. Turn on **Loupe** and point at the photo to see 21 by 21 pixels, before and after, with the color values of the pixel under the pointer and why it changed.
@@ -65,7 +65,7 @@ The project is a Python package with a notebook at its heart. The [notebook](not
 
 - **The notebook first:** Every step explained in order, with its outputs saved, so it reads on GitHub without running. One click opens it in Colab, where it installs the package and downloads the photo itself.
 - **Live face detection in the page:** OpenCV 4.11 runs in WebAssembly beside NumPy. It loads once, the first time faces are searched for, and every photo is searched the same way, samples and uploads alike.
-- **Four cascades, shown in order:** Cat face, cat face extended, human face, and human profile. The page lists every attempt with its result and time, from the same `Detection.attempts` the package returns.
+- **Four cascades, the strongest wins:** Cat face, cat face extended, human face, and human profile all run on every photo. A real face collects many hits (overlapping windows that look like a face) and a false match only a few, so a person is never labeled a cat. The page lists every cascade with its result, hits, and time, from the same `Detection.attempts` the package returns.
 - **Upload or camera:** Open a photo from your device or take one with the camera. A clear message says whether a face was found, and a dashed box takes its place when none was.
 - **Four effects by hand:** A box blur, block pixelation, a negative, and a brightness shift, each written twice: as plain loops that are easy to follow, and as NumPy array math that runs many times faster.
 - **Face or background:** The same mask, flipped. Pixelating the face instead of the background is the classic way to hide who is in a photo.
@@ -84,6 +84,7 @@ The project is a Python package with a notebook at its heart. The [notebook](not
 - **No wrap-around:** `uint8` values wrap past 255, so brightness adds in `int16` and clips back, and the blur and pixelation sum in `int64`.
 - **The loops are the reference:** `reference.py` keeps the loop versions, and the tests check that the array versions give exactly the same pixels, for every effect, inside and outside the box, on a crop of a real photo.
 - **OpenCV only when it is needed:** NumPy is the package's only requirement. The page starts with NumPy, then loads Pyodide's own OpenCV build (10.7 MB, with the Haar cascades inside) in the background, so the effects work before detection is ready.
+- **Hits decide between cascades:** `detectMultiScale2` returns the number of hits for each face. In the portrait, the cat face cascade finds a weak match (9 hits) and the human face cascade a strong one (124), so the human cascade wins. The tests check the winning cascade for every sample, natively and inside Pyodide.
 - **A minimum face size:** `detect.py` ignores anything smaller than a tenth of the photo's short side. That removes a false match in the fur of the cat sample without missing a real face.
 - **One working size:** Photos are scaled to 1280 pixels on the long side in the notebook, the command line, and the page, so all three find the same faces.
 - **Haar cascades need OpenCV 4:** OpenCV 5 removed `CascadeClassifier`, so `haarline[full]` pins OpenCV below 5.
@@ -124,16 +125,16 @@ cd python && pytest    # the package
 npm test               # the page, and the package inside Pyodide
 ```
 
-| File                                  | What it checks                                                                                                        |
-| ------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| `python/tests/test_filters.py`        | Each array effect matches its loop version pixel for pixel, inside and outside a box. Untouched pixels, bad settings  |
-| `python/tests/test_regions.py`        | Boxes, clipping at the edges, overlapping boxes, inside and outside masks                                             |
-| `python/tests/test_detect_and_cli.py` | The cascade and the face found in each sample, no face where there is none, the attempts log, the command line        |
-| `tests/python.test.ts`                | The package inside Pyodide, in Node, with the page's own NumPy and OpenCV wheels: one face in each sample. The client |
-| `tests/page.test.ts`                  | The real studio in happy-dom with a fake Python: detection, an upload with no face, removing a box, the call, links   |
-| `tests/studio.test.ts`                | The cascade order matches `detect.py`, the cascade rows, the loupe text, the race bars and verdict                    |
-| `tests/geometry.test.ts`              | Drawing, moving, resizing, and scaling boxes                                                                          |
-| `tests/settings.test.ts`              | The page's settings match the package's, and the sample photos                                                        |
+| File                                  | What it checks                                                                                                                  |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `python/tests/test_filters.py`        | Each array effect matches its loop version pixel for pixel, inside and outside a box. Untouched pixels, bad settings            |
+| `python/tests/test_regions.py`        | Boxes, clipping at the edges, overlapping boxes, inside and outside masks                                                       |
+| `python/tests/test_detect_and_cli.py` | The cascade and the face found in each sample, no face where there is none, all four attempts, the command line                 |
+| `tests/python.test.ts`                | The package inside Pyodide, in Node, with the page's own NumPy and OpenCV wheels: the right cascade for each sample. The client |
+| `tests/page.test.ts`                  | The real studio in happy-dom with a fake Python: detection, an upload with no face, removing a box, the call, links             |
+| `tests/studio.test.ts`                | The cascade order matches `detect.py`, the cascade rows, the loupe text, the race bars and verdict                              |
+| `tests/geometry.test.ts`              | Drawing, moving, resizing, and scaling boxes                                                                                    |
+| `tests/settings.test.ts`              | The page's settings match the package's, and the sample photos                                                                  |
 
 CI also runs Ruff, mypy in strict mode, and the whole notebook from top to bottom.
 

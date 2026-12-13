@@ -77,7 +77,13 @@ list(compare_rgba(pixels.to_py(), 24, 16, [(4, 4, 8, 8)], "blur", "outside", 5))
     expect(loopMs).toBeGreaterThan(arrayMs);
   });
 
-  it("finds exactly one face in every sample photo with OpenCV", async () => {
+  it("finds one face in every sample, with the right kind of cascade", async () => {
+    const expected: Record<string, string> = {
+      dog: "haarcascade_frontalcatface_extended.xml",
+      cat: "haarcascade_frontalcatface.xml",
+      person: "haarcascade_frontalface_default.xml",
+      astronaut: "haarcascade_frontalface_default.xml",
+    };
     const wheel = python.globals.get("opencv_wheel") as string;
     await python.loadPackage(wheel, { messageCallback: () => {} });
     for (const sample of samples) {
@@ -91,9 +97,11 @@ import json, cv2, numpy as np
 from haarline.canvas import detect_rgba
 rgba = cv2.cvtColor(cv2.imread("/tmp/sample.webp"), cv2.COLOR_BGR2RGBA)
 json.dumps(detect_rgba(rgba.tobytes(), rgba.shape[1], rgba.shape[0]))`) as string,
-      ) as { boxes: number[][]; attempts: unknown[] };
+      ) as { boxes: number[][]; cascade: string; attempts: unknown[] };
       expect(found.boxes, sample.id).toHaveLength(1);
-      expect(found.attempts.length, sample.id).toBeGreaterThan(0);
+      expect(found.attempts, sample.id).toHaveLength(4);
+      // A person must never be called a cat, or a cat a person
+      expect(found.cascade, sample.id).toBe(expected[sample.id]);
     }
   }, 120_000);
 });

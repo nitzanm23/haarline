@@ -517,6 +517,7 @@
 
 .cascade {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   gap: 8px;
   padding: 5px 8px;
@@ -533,11 +534,13 @@
 }
 
 .cascade-name {
-  flex: 1;
+  flex: 1 0 auto;
   font-weight: 600;
 }
 
 .cascade-text {
+  margin-left: auto;
+  white-space: nowrap;
   color: var(--graphite);
   font-variant-numeric: tabular-nums;
 }
@@ -553,11 +556,6 @@
 .cascade.is-found .cascade-text {
   color: var(--peak);
   font-weight: 700;
-}
-
-.cascade.is-skipped .cascade-name,
-.cascade.is-skipped .cascade-text {
-  color: #8a959d;
 }
 
 @keyframes blink {

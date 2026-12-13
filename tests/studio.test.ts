@@ -4,7 +4,7 @@ import { PATCH, effectWindow, explain } from "../src/studio/loupe";
 import { LONGEST_MS, replayTimes, verdict } from "../src/studio/race";
 
 describe("the cascade list", () => {
-  it("names the cascades in the order detect.py tries them", async () => {
+  it("names the cascades in the order detect.py runs them", async () => {
     const { readFileSync } = await import("node:fs");
     const source = readFileSync("python/src/haarline/detect.py", "utf8");
     const order = [...source.matchAll(/"(haarcascade_[a-z_]+\.xml)"/g)].map(
@@ -13,25 +13,31 @@ describe("the cascade list", () => {
     expect(CASCADES.map((c) => c.file)).toEqual(order);
   });
 
-  it("marks what each cascade found, and the ones never tried", () => {
-    const rows = resultRows([
-      ["haarcascade_frontalcatface.xml", 0, 81.6],
-      ["haarcascade_frontalcatface_extended.xml", 1, 79.2],
-    ]);
+  it("marks the chosen cascade, the weaker ones, and the ones that found nothing", () => {
+    // The portrait as the page's OpenCV sees it: a cat cascade finds a weak face too
+    const rows = resultRows(
+      [
+        ["haarcascade_frontalcatface.xml", 1, 9, 58.2],
+        ["haarcascade_frontalcatface_extended.xml", 0, 0, 61.4],
+        ["haarcascade_frontalface_default.xml", 1, 124, 49.6],
+        ["haarcascade_profileface.xml", 2, 7, 70],
+      ],
+      "haarcascade_frontalface_default.xml",
+    );
     expect(rows.map((r) => [r.state, r.text])).toEqual([
-      ["none", "None · 82 ms"],
-      ["found", "1 found · 79 ms"],
-      ["skipped", "Not needed"],
-      ["skipped", "Not needed"],
+      ["weaker", "9 hits · 58 ms"],
+      ["none", "None · 61 ms"],
+      ["found", "124 hits · 50 ms"],
+      ["weaker", "2 faces · 7 hits · 70 ms"],
     ]);
   });
 
   it("sums up the search in a sentence", () => {
-    expect(summary(1, "haarcascade_frontalface_default.xml")).toBe(
-      "The human face cascade found a face. Drag a box to adjust it.",
+    expect(summary(1, "haarcascade_frontalface_default.xml", 124)).toBe(
+      "The human face cascade found a face with the most hits (124). Drag a box to adjust it.",
     );
     expect(summary(2, "haarcascade_frontalcatface.xml")).toContain(
-      "found 2 faces",
+      "found 2 faces.",
     );
     expect(summary(0, null)).toContain("Drag on the photo");
   });

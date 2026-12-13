@@ -92,8 +92,10 @@ describe("the studio", () => {
         boxes: [[10, 12, 18, 18]],
         cascade: "haarcascade_frontalcatface_extended.xml",
         attempts: [
-          ["haarcascade_frontalcatface.xml", 0, 88],
-          ["haarcascade_frontalcatface_extended.xml", 1, 82],
+          ["haarcascade_frontalcatface.xml", 0, 0, 88],
+          ["haarcascade_frontalcatface_extended.xml", 1, 8, 82],
+          ["haarcascade_frontalface_default.xml", 0, 0, 71],
+          ["haarcascade_profileface.xml", 0, 0, 90],
         ],
       },
     ]);
@@ -103,11 +105,11 @@ describe("the studio", () => {
     expect(rows).toEqual([
       "cascade is-none",
       "cascade is-found",
-      "cascade is-skipped",
-      "cascade is-skipped",
+      "cascade is-none",
+      "cascade is-none",
     ]);
     expect(text("found")).toBe(
-      "The cat face, extended cascade found a face. Drag a box to adjust it.",
+      "The cat face, extended cascade found a face with the most hits (8). Drag a box to adjust it.",
     );
     expect(document.querySelectorAll(".box.is-found")).toHaveLength(1);
     expect(applied.at(-1)).toMatchObject({

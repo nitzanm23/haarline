@@ -79,5 +79,5 @@ def detect_rgba(
     return {
         "boxes": [[b.x, b.y, b.width, b.height] for b in found.boxes],
         "cascade": found.cascade,
-        "attempts": [[a.cascade, a.found, a.ms] for a in found.attempts],
+        "attempts": [[a.cascade, a.found, a.hits, a.ms] for a in found.attempts],
     }

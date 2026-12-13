@@ -204,14 +204,21 @@ export function startApp({
       if (source !== photo) return;
       hunt.hidden = true;
       await cascades.reveal(
-        resultRows(detection.attempts),
+        resultRows(detection.attempts, detection.cascade),
         reduceMotion ? 0 : 140,
       );
       if (source !== photo) return;
       const faces = detection.boxes.map(fromTuple);
       if (faces.length) stage.setBoxes(faces, "found");
       else stage.setBoxes([centerBox(source)], "suggested");
-      foundNote.textContent = summary(faces.length, detection.cascade);
+      const chosen = detection.attempts.find(
+        ([cascade]) => cascade === detection.cascade,
+      );
+      foundNote.textContent = summary(
+        faces.length,
+        detection.cascade,
+        chosen?.[2],
+      );
       setStatus(`${versions} · detect_faces ran in ${Math.round(ms)} ms`);
       await run();
     } catch (error) {
