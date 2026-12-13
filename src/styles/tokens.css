@@ -1,0 +1,34 @@
+/**
+ * HaarLine: design tokens.
+ *
+ * A light table under a cool daylight lamp, with one color borrowed from a camera's focus
+ * peaking: magenta marks what is in focus, and nothing else uses it.
+ */
+
+:root {
+  /* Color */
+  --table: #e6eaee; /* the page, a light table */
+  --sheet: #f7f8f9; /* panels laid on it */
+  --ink: #141b21;
+  --graphite: #4f5b65; /* secondary text, 5.8:1 on the table */
+  --rule: #c3ccd3;
+  --viewer: #1c2228; /* behind the photo */
+  --peak: #b0106c; /* focus peaking: the box, the line, the selected choice */
+  --peak-soft: #f5dceb;
+  --on-peak: #ffffff;
+
+  /* Type */
+  --font-body: "Schibsted Grotesk Variable", system-ui, sans-serif;
+  --font-code:
+    "JetBrains Mono Variable", ui-monospace, Menlo, Consolas, monospace;
+  --step--1: 0.875rem;
+  --step-0: 1rem;
+  --step-1: 1.25rem;
+  --step-2: 1.75rem;
+  --step-3: clamp(2.1rem, 1.5rem + 2.2vw, 3.25rem);
+
+  /* Shape */
+  --radius-s: 6px;
+  --radius-m: 10px;
+  --gutter: clamp(16px, 4vw, 40px);
+}

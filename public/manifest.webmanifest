@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "HaarLine - Keep the face. Change the rest.",
+  "short_name": "HaarLine",
+  "description": "Find the face in a photo with OpenCV and change everything around it, with a Python package running in the browser.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#e6eaee",
+  "background_color": "#e6eaee",
+  "icons": [
+    { "src": "web-app-manifest-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "web-app-manifest-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "web-app-manifest-maskable-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+  <!--
+    HaarLine: find the face in a photo and change the rest, with Python running in the page.
+    Sections: Masthead, Studio (the photo, the face search and the controls), The call that ran,
+      Loops or arrays, One package in three places, Footer.
+    src/main.ts starts the Python worker (src/python/worker.ts), and src/app.ts runs the studio.
+  -->
+
+  <head>
+    <!-- Basic Meta -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="HaarLine finds the face in a photo with OpenCV and blurs, pixelates, inverts or brightens everything around it, with a Python package that runs in your browser."
+    />
+    <meta name="author" content="NM Dev · Nitzan Mizrachi" />
+    <meta name="theme-color" content="#e6eaee" />
+    <meta name="color-scheme" content="light" />
+
+    <title>HaarLine | Keep the Face. Change the Rest.</title>
+
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="./favicon.ico" sizes="32x32" />
+    <link rel="canonical" href="https://nitzanm23.github.io/haarline/" />
+
+    <!-- Home screen install (Android, iOS) -->
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+
+    <!-- Social sharing preview (LinkedIn, Slack, WhatsApp, X). These require absolute URLs -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="HaarLine" />
+    <meta
+      property="og:title"
+      content="HaarLine | Keep the Face. Change the Rest."
+    />
+    <meta
+      property="og:description"
+      content="Find the face in a photo with OpenCV and change everything around it, with a Python package running in the browser."
+    />
+    <meta property="og:url" content="https://nitzanm23.github.io/haarline/" />
+    <meta
+      property="og:image"
+      content="https://nitzanm23.github.io/haarline/og-image.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="HaarLine on a laptop and a phone: a dog's face kept sharp inside magenta corner marks while the background is blurred"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip-link" href="#controls">Skip to the photo controls</a>
+
+    <!-- ========== MASTHEAD ========== -->
+    <header class="masthead">
+      <a class="brand" href="./">
+        <img src="./brand/mark.svg" width="32" height="32" alt="" />
+        <span>HaarLine</span>
+      </a>
+      <nav class="masthead-links" aria-label="Project">
+        <a
+          href="https://colab.research.google.com/github/nitzanm23/haarline/blob/main/notebook/haarline.ipynb"
+          >Notebook</a
+        >
+        <a href="https://github.com/nitzanm23/haarline">Source code</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- ========== STUDIO ========== -->
+      <section class="studio" aria-labelledby="title">
+        <div class="intro">
+          <h1 id="title">Keep the face. Change the rest.</h1>
+          <p class="lede">
+            OpenCV finds the face. Four effects written by hand with NumPy
+            change everything around it. The Python package that does both runs
+            right here, in your browser.
+          </p>
+        </div>
+
+        <div class="stage" id="stage">
+          <div class="stage-bar">
+            <p class="status" id="status" role="status">Starting Python…</p>
+            <button
+              type="button"
+              class="chip"
+              id="loupe-toggle"
+              aria-pressed="false"
+            >
+              Loupe
+            </button>
+          </div>
+          <div class="frame" id="frame">
+            <canvas class="layer" id="after" aria-hidden="true"></canvas>
+            <canvas
+              class="layer before"
+              id="before"
+              aria-hidden="true"
+            ></canvas>
+            <div class="hunt" id="hunt" aria-hidden="true" hidden>
+              <span class="hunt-box"></span>
+            </div>
+            <div class="boxes" id="boxes"></div>
+            <div class="split" id="split" aria-hidden="true">
+              <span class="split-tag split-tag-before">Before</span>
+              <span class="split-tag split-tag-after">After</span>
+              <span class="split-grip"></span>
+            </div>
+            <div class="loupe" id="loupe" aria-hidden="true" hidden>
+              <p class="loupe-labels"><span>Before</span><span>After</span></p>
+              <canvas id="loupe-canvas" width="302" height="147"></canvas>
+              <p id="loupe-text"></p>
+            </div>
+          </div>
+          <p class="stage-help">
+            Drag on the photo to draw a box. Drag a box to move it, or its
+            corner to resize it.
+          </p>
+        </div>
+
+        <div
+          class="controls"
+          id="controls"
+          role="group"
+          aria-label="Photo controls"
+        >
+          <fieldset class="group">
+            <legend>Photo</legend>
+            <div class="samples" id="samples"></div>
+            <div class="photo-actions">
+              <label class="upload">
+                <input
+                  type="file"
+                  id="upload"
+                  accept="image/jpeg,image/png,image/webp"
+                />
+                <span>Upload a photo</span>
+              </label>
+              <button type="button" class="outline" id="camera-open">
+                Use the camera
+              </button>
+            </div>
+            <p class="note">
+              Photos stay on this device. Nothing is uploaded anywhere.
+            </p>
+          </fieldset>
+
+          <fieldset class="group">
+            <legend>Faces</legend>
+            <button type="button" class="button wide" id="detect" disabled>
+              Find faces
+            </button>
+            <ol
+              class="cascades"
+              id="cascades"
+              aria-label="Cascades OpenCV tries, in order"
+            ></ol>
+            <p class="note">
+              Tried in this order. The first cascade that finds anything wins.
+            </p>
+            <p class="note" id="found" role="status"></p>
+            <button type="button" class="outline wide" id="add-box">
+              Add a box
+            </button>
+          </fieldset>
+
+          <fieldset class="group">
+            <legend>Change</legend>
+            <div class="segmented" id="target">
+              <label
+                ><input
+                  type="radio"
+                  name="target"
+                  value="outside"
+                  checked
+                /><span>Background</span></label
+              >
+              <label
+                ><input type="radio" name="target" value="inside" /><span
+                  >Face</span
+                ></label
+              >
+            </div>
+          </fieldset>
+
+          <fieldset class="group">
+            <legend>Effect</legend>
+            <div class="segmented effects" id="effects"></div>
+            <div class="setting" id="setting">
+              <label for="setting-value" id="setting-label">Blur size</label>
+              <output id="setting-out" for="setting-value">41 px</output>
+              <input
+                type="range"
+                id="setting-value"
+                min="3"
+                max="61"
+                step="2"
+                value="41"
+              />
+            </div>
+          </fieldset>
+
+          <fieldset class="group">
+            <legend>Compare</legend>
+            <div class="setting">
+              <label for="split-value">Before and after</label>
+              <output id="split-out" for="split-value">50%</output>
+              <input
+                type="range"
+                id="split-value"
+                min="0"
+                max="100"
+                step="1"
+                value="50"
+              />
+            </div>
+          </fieldset>
+
+          <button type="button" class="button wide" id="download" disabled>
+            Download PNG
+          </button>
+        </div>
+      </section>
+
+      <!-- ========== THE CALL THAT RAN ========== -->
+      <section class="section call" aria-labelledby="call-title">
+        <h2 id="call-title">The call that just ran</h2>
+        <p>
+          Every change above runs this Python in a Web Worker, with
+          <code>image</code> as the photo's pixels in a NumPy array. It is the
+          same <code>haarline</code> package the notebook and the command line
+          use.
+        </p>
+        <pre
+          class="code"
+          id="code"
+        ><code>Waiting for the first result…</code></pre>
+      </section>
+
+      <!-- ========== LOOPS OR ARRAYS ========== -->
+      <section class="section race" aria-labelledby="race-title">
+        <h2 id="race-title">Loops or arrays</h2>
+        <p>
+          Each effect was first written as plain loops over every pixel: easy to
+          read, and slow. The package keeps those loops and adds a NumPy version
+          that does the same work on whole arrays at once. This runs both on a
+          320 pixel copy of the photo above, with the same boxes and effect, and
+          checks that every pixel matches.
+        </p>
+        <button type="button" class="button" id="race" disabled>
+          Race them
+        </button>
+        <div class="lanes" id="lanes">
+          <div class="lane">
+            <span class="lane-name">Loops</span>
+            <span class="lane-track"
+              ><span class="lane-fill" id="lane-loops"></span
+            ></span>
+            <span class="lane-time" id="time-loops">Not run yet</span>
+          </div>
+          <div class="lane">
+            <span class="lane-name">Arrays</span>
+            <span class="lane-track"
+              ><span class="lane-fill" id="lane-arrays"></span
+            ></span>
+            <span class="lane-time" id="time-arrays">Not run yet</span>
+          </div>
+        </div>
+        <p class="race-verdict" id="race-verdict" aria-live="polite"></p>
+      </section>
+
+      <!-- ========== THREE PLACES ========== -->
+      <section class="section places" aria-labelledby="places-title">
+        <h2 id="places-title">One package, three places</h2>
+        <ul class="place-list">
+          <li>
+            <h3>The notebook</h3>
+            <p>
+              Walks through each step on a photo of a dog: OpenCV's cascades,
+              the four effects as loops, then the fast versions. Opens in Colab
+              with one click.
+            </p>
+            <a
+              href="https://colab.research.google.com/github/nitzanm23/haarline/blob/main/notebook/haarline.ipynb"
+              >Open in Colab</a
+            >
+          </li>
+          <li>
+            <h3>The command line</h3>
+            <p>Finds the face and saves the result in one command.</p>
+            <pre class="code small"><code>pip install "./python[full]"
+haarline dog.jpg out.png --effect pixelate</code></pre>
+          </li>
+          <li>
+            <h3>This page</h3>
+            <p>
+              Pyodide runs Python 3.14, NumPy and OpenCV in WebAssembly. OpenCV
+              loads once, the first time faces are searched for, and every photo
+              stays on your device.
+            </p>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- ========== CAMERA ========== -->
+    <dialog class="camera" id="camera" aria-labelledby="camera-title">
+      <h2 id="camera-title">Take a photo</h2>
+      <video id="camera-video" playsinline muted></video>
+      <p class="note" id="camera-note" role="status"></p>
+      <div class="camera-actions">
+        <button type="button" class="outline" id="camera-cancel">Cancel</button>
+        <button type="button" class="button" id="camera-shoot" disabled>
+          Take the photo
+        </button>
+      </div>
+    </dialog>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+      <p>Python project · Portfolio demonstration</p>
+      <p>
+        &copy; <span data-year>2026</span> HaarLine. Built by
+        <a
+          class="footer-credit"
+          href="https://nm-dev.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          ><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m18 16 4-4-4-4" />
+            <path d="m6 8-4 4 4 4" />
+            <path d="m14.5 4-5 16" /></svg
+          >&nbsp;NM Dev.</a
+        >
+      </p>
+    </footer>
+
+    <!-- Project script (bundled by Vite) -->
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
