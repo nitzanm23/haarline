@@ -38,7 +38,7 @@
 </div>
 
 <p align="center">
-  <img src="./docs/demo.gif" alt="HaarLine demo on desktop: choosing the cat makes the corner marks hunt over the photo while four cascades are tried, the before and after line is dragged, the background is pixelated, the portrait gets a negative background, and the loupe shows single pixels before and after" width="100%" />
+  <img src="./docs/demo.gif" alt="HaarLine demo on desktop: choosing the cat makes the corner marks hunt over the photo while four cascades are tried, the before and after line is dragged, the background is pixelated, the portrait gets a negative background, and the loupe shows single pixels before and after" width="640" />
 </p>
 
 ---
