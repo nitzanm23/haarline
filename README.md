@@ -2,7 +2,10 @@
 
 <div align="center">
 
-  <img src="./public/brand/logo.svg" alt="HaarLine logo" width="420" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./public/brand/logo-dark.svg" />
+    <img src="./public/brand/logo.svg" alt="HaarLine logo" width="420" />
+  </picture>
 
   <h1>🎯 HaarLine</h1>
 

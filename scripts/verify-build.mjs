@@ -25,6 +25,7 @@ const required = [
   "sitemap.xml",
   "brand/logo.svg",
   "brand/mark.svg",
+  "brand/logo-dark.svg",
 ];
 for (const file of required)
   assert.ok(existsSync(`dist/${file}`), `Missing build asset: ${file}`);
