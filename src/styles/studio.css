@@ -19,12 +19,13 @@
 
 .brand {
   display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 800;
-  font-size: 1.15rem;
-  letter-spacing: -0.01em;
-  text-decoration: none;
+  border-radius: 8px;
+}
+
+.brand img {
+  display: block;
+  width: auto;
+  height: 32px;
 }
 
 .masthead-links {
