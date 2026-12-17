@@ -1,3 +1,5 @@
+"""The effects: each array version against its loop version, inside and outside a box."""
+
 from pathlib import Path
 
 import numpy as np

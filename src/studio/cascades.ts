@@ -41,6 +41,7 @@ export function resultRows(attempts: Attempt[], chosen: string | null): Row[] {
   });
 }
 
+/** The cascade list before and during a search: every row waiting, or searching */
 export const waitingRows = (state: "waiting" | "searching"): Row[] =>
   CASCADES.map(({ label }) => ({
     label,

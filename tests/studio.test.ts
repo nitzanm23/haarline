@@ -1,3 +1,9 @@
+/**
+ * HaarLine: studio tests.
+ *
+ * The cascade list, the loupe text, and the race bars and verdict.
+ */
+
 import { describe, expect, it } from "vitest";
 import { CASCADES, resultRows, summary } from "../src/studio/cascades";
 import { PATCH, effectWindow, explain } from "../src/studio/loupe";

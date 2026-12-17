@@ -43,6 +43,7 @@ def check_image(image: Image) -> None:
 
 
 def check_setting(effect: Effect, value: int) -> None:
+    """Raise a readable ValueError when a setting is outside its effect's range."""
     low, high, _ = SETTINGS[effect]
     if isinstance(value, bool) or not isinstance(value, int) or not low <= value <= high:
         raise ValueError(f"The {effect} setting must be a whole number from {low} to {high}.")

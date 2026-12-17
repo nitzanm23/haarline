@@ -15,6 +15,7 @@ from .regions import Mask
 def apply_effect_loops(
     image: Image, mask: Mask, effect: Effect, setting: int | None = None
 ) -> Image:
+    """The same result as apply_effect, written as plain loops over the pixels."""
     check_image(image)
     value = SETTINGS[effect][2] if setting is None else setting
     if effect != "negative":

@@ -12,6 +12,7 @@ from .regions import Box, target_mask
 
 
 def parse_box(text: str) -> Box:
+    """Read a --box value, "x,y,width,height", as a Box."""
     try:
         x, y, width, height = (int(part) for part in text.split(","))
     except ValueError as error:
@@ -22,6 +23,7 @@ def parse_box(text: str) -> Box:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Run the haarline command and return its exit code."""
     parser = argparse.ArgumentParser(
         prog="haarline",
         description="Apply an effect to the face in a photo, or to everything around it.",

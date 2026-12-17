@@ -39,6 +39,7 @@ export const EFFECTS: EffectInfo[] = [
   },
 ];
 
+/** The label and range of an effect */
 export const effectInfo = (effect: Effect): EffectInfo =>
   EFFECTS.find((info) => info.effect === effect) ?? EFFECTS[0]!;
 

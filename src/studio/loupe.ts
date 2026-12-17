@@ -53,6 +53,7 @@ export function explain(
   return `${amount > 0 ? "Plus" : "Minus"} ${Math.abs(amount)} on each channel, kept within 0 to 255.`;
 }
 
+/** The red, green and blue values of the pixel at index, as the loupe prints them */
 export const rgb = (data: Uint8ClampedArray, index: number) =>
   `${data[index]}, ${data[index + 1]}, ${data[index + 2]}`;
 

@@ -36,6 +36,8 @@ class Attempt:
 
 @dataclass(frozen=True)
 class Detection:
+    """The faces found, the cascade that found them, and every cascade tried."""
+
     boxes: list[Box]
     cascade: str | None
     # Every cascade, in order, so the notebook and the website can show the search.

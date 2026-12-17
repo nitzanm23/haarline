@@ -47,6 +47,7 @@ export interface AppDeps {
 /** The size of the photo copy the loop version is timed on */
 const RACE_SIDE = 320;
 
+/** Starts the studio with its page, its Python and its photo loader, passed in for the tests */
 export function startApp({
   doc,
   python,

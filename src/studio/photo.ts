@@ -13,6 +13,7 @@ export interface Photo extends Size {
   name: string;
 }
 
+/** The size a photo is scaled to, at most max on its long side and never larger */
 export function fitSize(width: number, height: number, max = MAX_SIDE): Size {
   const scale = Math.min(1, max / Math.max(width, height));
   return {

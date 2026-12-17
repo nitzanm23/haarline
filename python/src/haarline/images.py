@@ -24,4 +24,5 @@ def load_image(path: str | Path, max_side: int = MAX_SIDE) -> Image:
 
 
 def save_image(image: Image, path: str | Path) -> None:
+    """Save an image in the format its file name ends with."""
     PILImage.fromarray(image).save(path)

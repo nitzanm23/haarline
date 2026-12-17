@@ -1,5 +1,7 @@
 // @vitest-environment happy-dom
 /**
+ * HaarLine: page tests.
+ *
  * Runs the whole studio on the real index.html, with a fake Python in place of the worker, and
  * checks what a visitor sees: the search, the boxes, the effect call, and the controls.
  */

@@ -38,6 +38,7 @@ def process_rgba(
     target: Target,
     setting: int | None = None,
 ) -> bytes:
+    """Apply an effect to canvas pixels and return them in the same RGBA layout."""
     image, mask = _unpack(pixels, width, height, boxes, target)
     result = apply_effect(image, mask, effect, setting)
     alpha = np.full((height, width, 1), 255, dtype=np.uint8)

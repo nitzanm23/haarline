@@ -17,6 +17,7 @@ export function replayTimes(loopMs: number, arrayMs: number) {
   return { loops, arrays: loops * share, share };
 }
 
+/** The line under the race: how many times faster the arrays were, and if every pixel matched */
 export function verdict(
   loopMs: number,
   arrayMs: number,

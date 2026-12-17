@@ -1,4 +1,6 @@
 /**
+ * HaarLine: Pyodide tests.
+ *
  * Runs the haarline package inside Pyodide, in Node, the way the page's worker does: the same
  * Pyodide files, the same NumPy and OpenCV builds, and the package's .py files written into
  * Python's file system. Needs public/python/ (npm test prepares it first).

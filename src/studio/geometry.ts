@@ -96,6 +96,7 @@ export function scaleBox(box: Box, from: Size, to: Size): Box {
   };
 }
 
+/** A box as the [x, y, width, height] tuple Python reads */
 export const toTuple = (box: Box): BoxTuple => [
   box.x,
   box.y,
@@ -103,6 +104,7 @@ export const toTuple = (box: Box): BoxTuple => [
   box.height,
 ];
 
+/** A box back from the tuple Python returns */
 export const fromTuple = ([x, y, width, height]: BoxTuple): Box => ({
   x,
   y,

@@ -6,6 +6,7 @@
 import type { Effect, Target } from "../python/protocol";
 import type { Box } from "./geometry";
 
+/** The Python call that made the picture, as the page shows it */
 export function pythonCall(
   boxes: Box[],
   target: Target,

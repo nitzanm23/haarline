@@ -1,3 +1,5 @@
+"""Face detection on the sample photos, and the haarline command."""
+
 from pathlib import Path
 
 import numpy as np

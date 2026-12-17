@@ -1,3 +1,5 @@
+"""Boxes and the masks inside and outside them."""
+
 import numpy as np
 import pytest
 

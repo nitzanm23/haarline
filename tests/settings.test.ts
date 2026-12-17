@@ -1,3 +1,9 @@
+/**
+ * HaarLine: settings tests.
+ *
+ * The page's settings match the package's, and the sample photos.
+ */
+
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import samples from "../src/samples.json";
