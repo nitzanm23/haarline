@@ -81,8 +81,9 @@ def pixelate(image: Image, block: int) -> Image:
     # by columns, which gives one total per square.
     totals = np.add.reduceat(np.add.reduceat(image.astype(np.int64), rows, axis=0), cols, axis=1)
     # Squares on the right and bottom edges can be smaller, so each has its own pixel count.
-    heights = np.diff(np.append(rows, height))
-    widths = np.diff(np.append(cols, width))
+    # The int64 keeps NumPy's type stubs from reading these differences as time spans.
+    heights = np.diff(np.append(rows, height)).astype(np.int64)
+    widths = np.diff(np.append(cols, width)).astype(np.int64)
     colors = (totals // (heights[:, None] * widths[None, :])[..., None]).astype(np.uint8)
     result: Image = colors.repeat(block, axis=0).repeat(block, axis=1)[:height, :width]
     return result
