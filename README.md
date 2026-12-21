@@ -94,6 +94,7 @@ The project is a Python package with a notebook at its heart. The [notebook](not
 - **Self-hosted Python:** Pyodide comes from npm, and the NumPy and OpenCV wheels are checked against the SHA-256 in Pyodide's lock file, then served from the site itself.
 - **Never a queue:** One job runs in the worker at a time. Changes made while it runs merge into the next job, so a dragged slider always shows the latest setting.
 - **Testable without a browser:** `startApp` receives its document, its Python, and its photo loader as arguments, so the page tests drive the real studio in happy-dom with a fake Python.
+- **A quiet console:** Pyodide makes a shared memory as it loads, for a sleep this project never uses, and browsers warn about that on any site that isn't cross-origin isolated, which GitHub Pages can't be. The build changes that one line so the memory is made on first use (`scripts/lazy-memory.mjs`, with a test).
 
 ---
 
@@ -121,7 +122,7 @@ flowchart LR
 
 ## 🧪 Testing
 
-**44 Python tests** with pytest, and **32 TypeScript tests** with Vitest:
+**44 Python tests** with pytest, and **34 TypeScript tests** with Vitest:
 
 ```bash
 cd python && pytest    # the package
@@ -134,6 +135,7 @@ npm test               # the page, and the package inside Pyodide
 | `python/tests/test_regions.py`        | Boxes, clipping at the edges, overlapping boxes, inside and outside masks                                                       |
 | `python/tests/test_detect_and_cli.py` | The cascade and the face found in each sample, no face where there is none, all four attempts, the command line                 |
 | `tests/python.test.ts`                | The package inside Pyodide, in Node, with the page's own NumPy and OpenCV wheels: the right cascade for each sample. The client |
+| `tests/lazy-memory.test.ts`           | The change to Pyodide's shared memory, made against the real Pyodide file                                                       |
 | `tests/page.test.ts`                  | The real studio in happy-dom with a fake Python: detection, an upload with no face, removing a box, the call, links             |
 | `tests/studio.test.ts`                | The cascade order matches `detect.py`, the cascade rows, the loupe text, the race bars and verdict                              |
 | `tests/geometry.test.ts`              | Drawing, moving, resizing, and scaling boxes                                                                                    |
@@ -175,7 +177,7 @@ haarline/
 │   ├── studio/             # stage, cascades, loupe, race, camera, settings, photo loading
 │   ├── styles/             # tokens, base, studio
 │   └── samples.json        # the sample photos and their sizes (generated)
-├── scripts/                # prepare-python.mjs, prepare_samples.py, verify-build.mjs
+├── scripts/                # prepare-python.mjs, lazy-memory.mjs, prepare_samples.py, verify-build.mjs
 ├── tests/                  # Vitest tests
 ├── docs/                   # demo GIF, screenshots, signatures
 ├── public/                 # logo, icons, sample photos, social preview, manifest, sitemap
@@ -272,7 +274,7 @@ Every push and pull request runs [`ci.yml`](.github/workflows/ci.yml) with two j
 
 - **Artwork:** The logo and icons are my own design.
 - **Sample photos:** The dog, the cat, the portrait, and the astronaut are AI-generated images of my own, made for this project. No real person is shown.
-- **Libraries:** NumPy (BSD), OpenCV and its Haar cascades (Apache 2.0 and BSD, loaded from the OpenCV package, not copied here), Pillow (MIT-CMU), Pyodide and its NumPy and OpenCV builds (MPL 2.0, with each package's own license).
+- **Libraries:** NumPy (BSD), OpenCV and its Haar cascades (Apache 2.0 and BSD, loaded from the OpenCV package, not copied here), Pillow (MIT-CMU), Pyodide and its NumPy and OpenCV builds (MPL 2.0, with each package's own license). One line of Pyodide is changed at build time by `scripts/lazy-memory.mjs`.
 - **Fonts:** Schibsted Grotesk and JetBrains Mono (OFL 1.1, self-hosted with [Fontsource](https://fontsource.org/)).
 - **License:** My own code is released under the [MIT License](LICENSE). Third-party assets above keep their own terms.
 
