@@ -122,24 +122,25 @@ flowchart LR
 
 ## 🧪 Testing
 
-**44 Python tests** with pytest, and **34 TypeScript tests** with Vitest:
+**44 Python tests** with pytest, and **37 TypeScript tests** with Vitest:
 
 ```bash
 cd python && pytest    # the package
 npm test               # the page, and the package inside Pyodide
 ```
 
-| File                                  | What it checks                                                                                                                  |
-| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| `python/tests/test_filters.py`        | Each array effect matches its loop version pixel for pixel, inside and outside a box. Untouched pixels, bad settings            |
-| `python/tests/test_regions.py`        | Boxes, clipping at the edges, overlapping boxes, inside and outside masks                                                       |
-| `python/tests/test_detect_and_cli.py` | The cascade and the face found in each sample, no face where there is none, all four attempts, the command line                 |
-| `tests/python.test.ts`                | The package inside Pyodide, in Node, with the page's own NumPy and OpenCV wheels: the right cascade for each sample. The client |
-| `tests/lazy-memory.test.ts`           | The change to Pyodide's shared memory, made against the real Pyodide file                                                       |
-| `tests/page.test.ts`                  | The real studio in happy-dom with a fake Python: detection, an upload with no face, removing a box, the call, links             |
-| `tests/studio.test.ts`                | The cascade order matches `detect.py`, the cascade rows, the loupe text, the race bars and verdict                              |
-| `tests/geometry.test.ts`              | Drawing, moving, resizing, and scaling boxes                                                                                    |
-| `tests/settings.test.ts`              | The page's settings match the package's, and the sample photos                                                                  |
+| File                                  | What it checks                                                                                                                                |
+| ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `python/tests/test_filters.py`        | Each array effect matches its loop version pixel for pixel, inside and outside a box. Untouched pixels, bad settings                          |
+| `python/tests/test_regions.py`        | Boxes, clipping at the edges, overlapping boxes, inside and outside masks                                                                     |
+| `python/tests/test_detect_and_cli.py` | The cascade and the face found in each sample, no face where there is none, all four attempts, the command line                               |
+| `tests/python.test.ts`                | The package inside Pyodide, in Node, with the page's own NumPy and OpenCV wheels: the right cascade for each sample. The client               |
+| `tests/lazy-memory.test.ts`           | The change to Pyodide's shared memory, made against the real Pyodide file                                                                     |
+| `tests/page.test.ts`                  | The real studio in happy-dom with a fake Python: detection, an upload with no face, removing a box, the call, links                           |
+| `tests/menu.test.ts`                  | The Menu button on narrow screens: hidden without the script, opens with focus on the first link, closes on Escape, a link or a click outside |
+| `tests/studio.test.ts`                | The cascade order matches `detect.py`, the cascade rows, the loupe text, the race bars and verdict                                            |
+| `tests/geometry.test.ts`              | Drawing, moving, resizing, and scaling boxes                                                                                                  |
+| `tests/settings.test.ts`              | The page's settings match the package's, and the sample photos                                                                                |
 
 CI also runs Ruff, mypy in strict mode, and the whole notebook from top to bottom.
 
@@ -171,7 +172,8 @@ haarline/
 ├── samples/                # the original sample photos
 ├── index.html              # the page: masthead, studio, the call that ran, loops or arrays
 ├── src/
-│   ├── main.ts             # entry point: starts the worker and the studio
+│   ├── main.ts             # entry point: starts the worker, the studio and the menu
+│   ├── menu.ts             # the Menu button on narrow screens
 │   ├── app.ts              # the studio: photo, faces, controls, loupe, race
 │   ├── python/             # the Pyodide worker, its messages, and the client
 │   ├── studio/             # stage, cascades, loupe, race, camera, settings, photo loading

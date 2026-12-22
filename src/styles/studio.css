@@ -6,8 +6,22 @@
  * Magenta is used only for what is in focus: the face boxes, the search, the selected choice.
  */
 
+/* ========== PAGE ========== */
+/* The links glide down to their section, unless the system asks for less motion */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+.section {
+  scroll-margin-top: 16px;
+}
+
 /* ========== MASTHEAD ========== */
 .masthead {
+  position: relative;
+  z-index: 10;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -32,6 +46,11 @@
   display: flex;
   gap: 22px;
   font-weight: 600;
+}
+
+/* The Menu button and its panel, on narrow screens only (src/menu.ts) */
+.menu-button {
+  display: none;
 }
 
 /* ========== STUDIO ========== */
@@ -881,12 +900,72 @@
   }
 }
 
-@media (max-width: 480px) {
-  .masthead-links {
-    gap: 14px;
-    font-size: var(--step--1);
+@media (max-width: 760px) {
+  .masthead {
+    flex-wrap: wrap;
   }
 
+  /* Without the script, the links wrap onto a row of their own under the masthead */
+  .masthead-links {
+    order: 3;
+    flex-basis: 100%;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+  }
+
+  /* With scripting on, the links fold behind the Menu button from the first paint, so
+     nothing moves when the script arrives */
+  @media (scripting: enabled) {
+    .menu-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 0 14px;
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-m);
+      background: var(--sheet);
+      color: var(--ink);
+      font: inherit;
+      font-weight: 600;
+    }
+
+    .menu-button svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+    }
+
+    .masthead-links {
+      display: none;
+    }
+
+    /* The open menu lies over the page, under the masthead, instead of pushing it down */
+    .menu-open .masthead-links {
+      position: absolute;
+      top: calc(100% - 6px);
+      right: var(--gutter);
+      left: var(--gutter);
+      display: grid;
+      gap: 2px;
+      padding: 8px;
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-m);
+      background: var(--sheet);
+      box-shadow: 0 18px 40px rgb(20 27 33 / 0.18);
+    }
+
+    .menu-open .masthead-links a {
+      padding: 12px 14px;
+      border-radius: var(--radius-s);
+    }
+  }
+}
+
+@media (max-width: 480px) {
   .stage-help {
     display: none;
   }

@@ -4,7 +4,8 @@
     HaarLine: find the face in a photo and change the rest, with Python running in the page.
     Sections: Masthead, Studio (the photo, the face search and the controls), The call that ran,
       Loops or arrays, One package in three places, Footer.
-    src/main.ts starts the Python worker (src/python/worker.ts), and src/app.ts runs the studio.
+    src/main.ts starts the Python worker (src/python/worker.ts) and the Menu button on narrow
+      screens (src/menu.ts), and src/app.ts runs the studio.
   -->
 
   <head>
@@ -61,7 +62,22 @@
       <a class="brand" href="./">
         <img src="./brand/logo.svg" width="118" height="32" alt="HaarLine" />
       </a>
-      <nav class="masthead-links" aria-label="Project">
+      <button
+        class="menu-button"
+        type="button"
+        aria-expanded="false"
+        aria-controls="site-nav"
+        data-menu
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        Menu
+      </button>
+      <nav class="masthead-links" id="site-nav" aria-label="Page">
+        <a href="#call">The code</a>
+        <a href="#loops">Loops or arrays</a>
+        <a href="#places">Python</a>
         <a
           href="https://colab.research.google.com/github/nitzanm23/haarline/blob/main/notebook/haarline.ipynb"
           >Notebook</a
@@ -228,7 +244,7 @@
       </section>
 
       <!-- ========== THE CALL THAT RAN ========== -->
-      <section class="section call" aria-labelledby="call-title">
+      <section class="section call" id="call" aria-labelledby="call-title">
         <h2 id="call-title">The call that just ran</h2>
         <p>
           Every change above runs this Python in a Web Worker, with
@@ -243,7 +259,7 @@
       </section>
 
       <!-- ========== LOOPS OR ARRAYS ========== -->
-      <section class="section race" aria-labelledby="race-title">
+      <section class="section race" id="loops" aria-labelledby="race-title">
         <h2 id="race-title">Loops or arrays</h2>
         <p>
           Each effect was first written as plain loops over every pixel: easy to
@@ -275,7 +291,11 @@
       </section>
 
       <!-- ========== THREE PLACES ========== -->
-      <section class="section places" aria-labelledby="places-title">
+      <section
+        class="section places"
+        id="places"
+        aria-labelledby="places-title"
+      >
         <h2 id="places-title">One package, three places</h2>
         <ul class="place-list">
           <li>
