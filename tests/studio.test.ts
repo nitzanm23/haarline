@@ -16,7 +16,7 @@ describe("the cascade list", () => {
     const order = [...source.matchAll(/"(haarcascade_[a-z_]+\.xml)"/g)].map(
       (m) => m[1],
     );
-    expect(CASCADES.map((c) => c.file)).toEqual(order);
+    expect(CASCADES).toEqual(order);
   });
 
   it("marks the chosen cascade, the weaker ones, and the ones that found nothing", () => {

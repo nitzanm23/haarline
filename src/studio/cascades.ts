@@ -6,18 +6,20 @@
  * and times from detect.py, the strongest is marked, and then the marks lock onto the faces.
  */
 
+import { t } from "../i18n";
 import type { Attempt } from "../python/protocol";
 
-/** The cascades in the order detect.py runs them, with names a person can read */
-export const CASCADES: { file: string; label: string }[] = [
-  { file: "haarcascade_frontalcatface.xml", label: "Cat face" },
-  {
-    file: "haarcascade_frontalcatface_extended.xml",
-    label: "Cat face, extended",
-  },
-  { file: "haarcascade_frontalface_default.xml", label: "Human face" },
-  { file: "haarcascade_profileface.xml", label: "Human profile" },
+/** The cascades in the order detect.py runs them */
+export const CASCADES = [
+  "haarcascade_frontalcatface.xml",
+  "haarcascade_frontalcatface_extended.xml",
+  "haarcascade_frontalface_default.xml",
+  "haarcascade_profileface.xml",
 ];
+
+/** A cascade's name as a person reads it, in the page's language */
+export const cascadeName = (file: string): string =>
+  t().cascades.names[file] ?? file;
 
 export type RowState = "waiting" | "searching" | "found" | "weaker" | "none";
 
@@ -29,24 +31,26 @@ export interface Row {
 
 /** What each row says once the search is done. The cascade detect.py chose is "found" */
 export function resultRows(attempts: Attempt[], chosen: string | null): Row[] {
-  return CASCADES.map(({ file, label }) => {
+  const text = t();
+  return CASCADES.map((file) => {
+    const label = cascadeName(file);
     const attempt = attempts.find(([cascade]) => cascade === file);
-    if (!attempt) return { label, state: "none", text: "Not run" };
+    if (!attempt) return { label, state: "none", text: text.cascades.notRun };
     const [, found, hits, ms] = attempt;
-    const time = `${Math.round(ms)} ms`;
-    if (found === 0) return { label, state: "none", text: `None · ${time}` };
+    const time = text.ms(ms);
+    if (found === 0)
+      return { label, state: "none", text: text.cascades.none(time) };
     const state = file === chosen ? "found" : "weaker";
-    const faces = found > 1 ? `${found} faces · ` : "";
-    return { label, state, text: `${faces}${hits} hits · ${time}` };
+    return { label, state, text: text.cascades.hits(found, hits, time) };
   });
 }
 
 /** The cascade list before and during a search: every row waiting, or searching */
 export const waitingRows = (state: "waiting" | "searching"): Row[] =>
-  CASCADES.map(({ label }) => ({
-    label,
+  CASCADES.map((file) => ({
+    label: cascadeName(file),
     state,
-    text: state === "searching" ? "Searching…" : "Waiting",
+    text: state === "searching" ? t().cascades.searching : t().cascades.waiting,
   }));
 
 /** The note under the list once the search is done */
@@ -55,14 +59,8 @@ export function summary(
   cascade: string | null,
   hits = 0,
 ): string {
-  if (found === 0 || !cascade)
-    return "No cascade found a face. Drag on the photo to draw a box around it.";
-  const label =
-    CASCADES.find(({ file }) => file === cascade)?.label.toLowerCase() ??
-    cascade;
-  const faces = found === 1 ? "a face" : `${found} faces`;
-  const strength = hits > 0 ? ` with the most hits (${hits})` : "";
-  return `The ${label} cascade found ${faces}${strength}. Drag a box to adjust it.`;
+  if (found === 0 || !cascade) return t().cascades.nothingFound;
+  return t().cascades.summary(cascadeName(cascade), found, hits);
 }
 
 export class CascadeList {
@@ -77,7 +75,7 @@ export class CascadeList {
         const shown =
           index < visible
             ? row
-            : { ...row, state: "searching", text: "Searching…" };
+            : { ...row, state: "searching", text: t().cascades.searching };
         item.className = `cascade is-${shown.state}`;
         item.innerHTML = `<span class="cascade-name"></span><span class="cascade-text"></span>`;
         (item.firstElementChild as HTMLElement).textContent = row.label;

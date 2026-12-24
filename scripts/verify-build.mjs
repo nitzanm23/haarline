@@ -2,8 +2,9 @@
  * HaarLine: build check.
  *
  * Runs after "vite build" (npm run build) and fails the build if dist/ is missing the page's
- * shell, brand assets, icons, sample photos, fonts, manifest or sitemap, or the Python runtime
- * the worker loads: Pyodide, the NumPy and OpenCV wheels, and runtime.json that names them.
+ * shell, the Hebrew page, brand assets, icons, sample photos, fonts, manifest or sitemap, or the
+ * Python runtime the worker loads: Pyodide, the NumPy and OpenCV wheels, and runtime.json that
+ * names them.
  */
 
 import assert from "node:assert/strict";
@@ -14,6 +15,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 // --- Static files ---
 const required = [
   "index.html",
+  "he/index.html",
   "manifest.webmanifest",
   "favicon.svg",
   "favicon.ico",
@@ -72,6 +74,23 @@ assert.ok(
   "index.html lost its manifest link",
 );
 
+// --- The Hebrew page: right to left, sharing the English page's scripts and styles ---
+const hebrew = readFileSync("dist/he/index.html", "utf8");
+assert.ok(
+  /<html lang="he" dir="rtl">/.test(hebrew),
+  "he/index.html is not a right to left Hebrew page",
+);
+const scriptOf = (/** @type {string} */ page) =>
+  page.match(/<script type="module"[^>]*src="([^"]+)"/)?.[1];
+assert.ok(
+  scriptOf(html) && scriptOf(html) === scriptOf(hebrew),
+  "The Hebrew page does not load the built script",
+);
+assert.ok(
+  !/\sdata-i18n(-attr)?="/.test(html + hebrew),
+  "A page still carries its translation markers",
+);
+
 // --- Scripts: the worker is its own file and carries the package's Python ---
 const assets = readdirSync("dist/assets");
 const worker = assets.find((file) => /^worker-.*\.js$/.test(file));
@@ -90,6 +109,7 @@ assert.ok(
 for (const font of [
   "schibsted-grotesk-latin-wght",
   "jetbrains-mono-latin-wght",
+  "ibm-plex-sans-hebrew-hebrew-400",
 ])
   assert.ok(
     assets.some((file) => file.startsWith(font) && file.endsWith(".woff2")),

@@ -5,6 +5,8 @@
  * as soon as the photo is taken or the dialog is closed.
  */
 
+import { t } from "../i18n";
+
 export class Camera {
   private stream: MediaStream | null = null;
 
@@ -25,7 +27,7 @@ export class Camera {
   }
 
   async open() {
-    this.note.textContent = "Waiting for the camera…";
+    this.note.textContent = t().camera.waiting;
     this.shoot.disabled = true;
     this.dialog.showModal();
     try {
@@ -39,14 +41,12 @@ export class Camera {
       });
       this.video.srcObject = this.stream;
       await this.video.play();
-      this.note.textContent = "Look at the camera, then take the photo.";
+      this.note.textContent = t().camera.ready;
       this.shoot.disabled = false;
     } catch (error) {
       const denied =
         error instanceof DOMException && error.name === "NotAllowedError";
-      this.note.textContent = denied
-        ? "The camera was blocked. Allow it in the browser's site settings, or upload a photo."
-        : "No camera could be opened. Upload a photo instead.";
+      this.note.textContent = denied ? t().camera.blocked : t().camera.missing;
     }
   }
 

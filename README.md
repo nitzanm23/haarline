@@ -76,6 +76,7 @@ The project is a Python package with a notebook at its heart. The [notebook](not
 - **Loops against arrays, raced:** Both versions run on your photo in your browser. The bars grow at the same speed, so the arrays bar stops early, and the result says how many times faster it was.
 - **A command line:** `haarline dog.jpg out.png --effect pixelate` finds the face and saves the result.
 - **Private by design:** The website reads your photo on your device. Nothing is uploaded.
+- **English and Hebrew:** The whole site and studio in both languages, with a Hebrew page at [`/he/`](https://nitzanm23.github.io/haarline/he/) laid out right to left. A first visit follows the browser's language, and a language picked in the masthead is remembered. The notebook stays in English.
 - **Accessible controls:** Real radio buttons and sliders, boxes you can move, resize, and remove with the keyboard, visible focus, and reduced motion respected.
 
 ---
@@ -94,6 +95,8 @@ The project is a Python package with a notebook at its heart. The [notebook](not
 - **Self-hosted Python:** Pyodide comes from npm, and the NumPy and OpenCV wheels are checked against the SHA-256 in Pyodide's lock file, then served from the site itself.
 - **Never a queue:** One job runs in the worker at a time. Changes made while it runs merge into the next job, so a dragged slider always shows the latest setting.
 - **Testable without a browser:** `startApp` receives its document, its Python, and its photo loader as arguments, so the page tests drive the real studio in happy-dom with a fake Python.
+- **One page source, two languages:** `index.html` is the English page and marks its text with `data-i18n` keys. A Vite plugin (`scripts/hebrew-page.ts`) builds `/he/` from the finished English page with the Hebrew from `src/i18n/page-he.ts`, sets it right to left, and fails the build if a key has no Hebrew. Both pages carry `hreflang` links, and the sitemap lists both. What the studio writes while it runs comes from typed message catalogs, so TypeScript checks that both languages take the same values.
+- **Right to left without a second stylesheet:** Sides are logical (`inset-inline-start`, `text-align: end`), so the Hebrew page mirrors on its own. The photo frame and the before and after slider stay left to right, because boxes are placed in image pixels, and code always reads left to right. IBM Plex Sans Hebrew follows Schibsted Grotesk in the font stack and downloads only on a page that shows Hebrew.
 - **A quiet console:** Pyodide makes a shared memory as it loads, for a sleep this project never uses, and browsers warn about that on any site that isn't cross-origin isolated, which GitHub Pages can't be. The build changes that one line so the memory is made on first use (`scripts/lazy-memory.mjs`, with a test).
 
 ---
@@ -109,38 +112,40 @@ flowchart LR
     app --> studio["src/studio/<br/>stage, cascades, loupe, race"]
 ```
 
-| Part          | Responsibility                                                                  | Runs on                |
-| ------------- | ------------------------------------------------------------------------------- | ---------------------- |
-| `notebook/`   | The step by step walkthrough, from loading the photo to the fast effects        | Jupyter, Colab         |
-| `python/`     | The `haarline` package, its command line, and its pytest tests                  | Python 3.12+, the page |
-| `src/python/` | The Web Worker that starts Pyodide and runs the package, and the page's client  | Browser                |
-| `src/app.ts`  | Wires the photo, the face search, the controls, the loupe, and the race         | Browser                |
-| `src/studio/` | The boxes, the cascade list, the loupe, the race bars, the camera, the settings | Browser                |
-| `scripts/`    | The Python runtime for the page, the sample photos, build checks                | Node.js, Python        |
+| Part          | Responsibility                                                                    | Runs on                |
+| ------------- | --------------------------------------------------------------------------------- | ---------------------- |
+| `notebook/`   | The step by step walkthrough, from loading the photo to the fast effects          | Jupyter, Colab         |
+| `python/`     | The `haarline` package, its command line, and its pytest tests                    | Python 3.12+, the page |
+| `src/python/` | The Web Worker that starts Pyodide and runs the package, and the page's client    | Browser                |
+| `src/i18n/`   | The page language, the Hebrew page text, and the messages the studio writes       | Browser, build         |
+| `src/app.ts`  | Wires the photo, the face search, the controls, the loupe, and the race           | Browser                |
+| `src/studio/` | The boxes, the cascade list, the loupe, the race bars, the camera, the settings   | Browser                |
+| `scripts/`    | The Hebrew page, the Python runtime for the page, the sample photos, build checks | Node.js, Python        |
 
 ---
 
 ## 🧪 Testing
 
-**44 Python tests** with pytest, and **37 TypeScript tests** with Vitest:
+**44 Python tests** with pytest, and **51 TypeScript tests** with Vitest:
 
 ```bash
 cd python && pytest    # the package
 npm test               # the page, and the package inside Pyodide
 ```
 
-| File                                  | What it checks                                                                                                                                |
-| ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| `python/tests/test_filters.py`        | Each array effect matches its loop version pixel for pixel, inside and outside a box. Untouched pixels, bad settings                          |
-| `python/tests/test_regions.py`        | Boxes, clipping at the edges, overlapping boxes, inside and outside masks                                                                     |
-| `python/tests/test_detect_and_cli.py` | The cascade and the face found in each sample, no face where there is none, all four attempts, the command line                               |
-| `tests/python.test.ts`                | The package inside Pyodide, in Node, with the page's own NumPy and OpenCV wheels: the right cascade for each sample. The client               |
-| `tests/lazy-memory.test.ts`           | The change to Pyodide's shared memory, made against the real Pyodide file                                                                     |
-| `tests/page.test.ts`                  | The real studio in happy-dom with a fake Python: detection, an upload with no face, removing a box, the call, links                           |
-| `tests/menu.test.ts`                  | The Menu button on narrow screens: hidden without the script, opens with focus on the first link, closes on Escape, a link or a click outside |
-| `tests/studio.test.ts`                | The cascade order matches `detect.py`, the cascade rows, the loupe text, the race bars and verdict                                            |
-| `tests/geometry.test.ts`              | Drawing, moving, resizing, and scaling boxes                                                                                                  |
-| `tests/settings.test.ts`              | The page's settings match the package's, and the sample photos                                                                                |
+| File                                  | What it checks                                                                                                                                                      |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `python/tests/test_filters.py`        | Each array effect matches its loop version pixel for pixel, inside and outside a box. Untouched pixels, bad settings                                                |
+| `python/tests/test_regions.py`        | Boxes, clipping at the edges, overlapping boxes, inside and outside masks                                                                                           |
+| `python/tests/test_detect_and_cli.py` | The cascade and the face found in each sample, no face where there is none, all four attempts, the command line                                                     |
+| `tests/python.test.ts`                | The package inside Pyodide, in Node, with the page's own NumPy and OpenCV wheels: the right cascade for each sample. The client                                     |
+| `tests/lazy-memory.test.ts`           | The change to Pyodide's shared memory, made against the real Pyodide file                                                                                           |
+| `tests/page.test.ts`                  | The real studio in happy-dom with a fake Python: detection, an upload with no face, removing a box, the call, links                                                 |
+| `tests/i18n.test.ts`                  | The Hebrew page: every key translated, right to left, canonical and `hreflang`, links one folder up. The first visit script, the Hebrew messages, the font preloads |
+| `tests/menu.test.ts`                  | The Menu button on narrow screens: hidden without the script, opens with focus on the first link, closes on Escape, a link or a click outside                       |
+| `tests/studio.test.ts`                | The cascade order matches `detect.py`, the cascade rows, the loupe text, the race bars and verdict                                                                  |
+| `tests/geometry.test.ts`              | Drawing, moving, resizing, and scaling boxes                                                                                                                        |
+| `tests/settings.test.ts`              | The page's settings match the package's, and the sample photos                                                                                                      |
 
 CI also runs Ruff, mypy in strict mode, and the whole notebook from top to bottom.
 
@@ -153,7 +158,7 @@ CI also runs Ruff, mypy in strict mode, and the whole notebook from top to botto
 - **pytest**, **Ruff**, and **mypy** (strict)
 - **Pyodide 314** (Python 3.14 in WebAssembly) with **NumPy 2.4** and **OpenCV 4.11**, in a Web Worker
 - **TypeScript 6.0 (strict)** and **Vite 8**, with no UI framework
-- **Fonts:** Schibsted Grotesk and JetBrains Mono, self-hosted with Fontsource
+- **Fonts:** Schibsted Grotesk, IBM Plex Sans Hebrew and JetBrains Mono, self-hosted with Fontsource
 - **Vitest** with **happy-dom**, **ESLint 10 + typescript-eslint**, **Prettier**
 - **GitHub Actions:** Python checks, the notebook run, site checks, HTML validation, Lighthouse CI, and GitHub Pages deployment
 
@@ -175,11 +180,12 @@ haarline/
 │   ├── main.ts             # entry point: starts the worker, the studio and the menu
 │   ├── menu.ts             # the Menu button on narrow screens
 │   ├── app.ts              # the studio: photo, faces, controls, loupe, race
+│   ├── i18n/               # the page language, the Hebrew page text, the studio's messages
 │   ├── python/             # the Pyodide worker, its messages, and the client
 │   ├── studio/             # stage, cascades, loupe, race, camera, settings, photo loading
 │   ├── styles/             # tokens, base, studio
 │   └── samples.json        # the sample photos and their sizes (generated)
-├── scripts/                # prepare-python.mjs, lazy-memory.mjs, prepare_samples.py, verify-build.mjs
+├── scripts/                # hebrew-page.ts, prepare-python.mjs, lazy-memory.mjs, prepare_samples.py, verify-build.mjs
 ├── tests/                  # Vitest tests
 ├── docs/                   # demo GIF, screenshots, signatures
 ├── public/                 # logo, icons, sample photos, social preview, manifest, sitemap
@@ -277,7 +283,7 @@ Every push and pull request runs [`ci.yml`](.github/workflows/ci.yml) with two j
 - **Artwork:** The logo and icons are my own design.
 - **Sample photos:** The dog, the cat, the portrait, and the astronaut are AI-generated images of my own, made for this project. No real person is shown.
 - **Libraries:** NumPy (BSD), OpenCV and its Haar cascades (Apache 2.0 and BSD, loaded from the OpenCV package, not copied here), Pillow (MIT-CMU), Pyodide and its NumPy and OpenCV builds (MPL 2.0, with each package's own license). One line of Pyodide is changed at build time by `scripts/lazy-memory.mjs`.
-- **Fonts:** Schibsted Grotesk and JetBrains Mono (OFL 1.1, self-hosted with [Fontsource](https://fontsource.org/)).
+- **Fonts:** Schibsted Grotesk, IBM Plex Sans Hebrew and JetBrains Mono (OFL 1.1, self-hosted with [Fontsource](https://fontsource.org/)).
 - **License:** My own code is released under the [MIT License](LICENSE). Third-party assets above keep their own terms.
 
 ---

@@ -18,9 +18,12 @@
   --on-peak: #ffffff;
 
   /* Type */
-  --font-body: "Schibsted Grotesk Variable", system-ui, sans-serif;
+  /* Hebrew letters come from IBM Plex Sans Hebrew, which has no Latin of its own */
+  --font-body:
+    "Schibsted Grotesk Variable", "IBM Plex Sans Hebrew", system-ui, sans-serif;
   --font-code:
-    "JetBrains Mono Variable", ui-monospace, Menlo, Consolas, monospace;
+    "JetBrains Mono Variable", "IBM Plex Sans Hebrew", ui-monospace, Menlo,
+    Consolas, monospace;
   --step--1: 0.875rem;
   --step-0: 1rem;
   --step-1: 1.25rem;

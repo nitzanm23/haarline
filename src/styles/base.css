@@ -1,7 +1,8 @@
 /**
  * HaarLine: base styles.
  *
- * The page itself: type, links, focus, and the helpers every part uses.
+ * The page itself: type, links, focus, and the helpers every part uses. Sides are logical
+ * (inline-start, inline-end), so the Hebrew page at /he/ mirrors without its own rules.
  */
 
 /* ========== RESET ========== */
@@ -72,6 +73,11 @@ h3 {
   font-weight: 700;
 }
 
+/* Hebrew letters have no tight tracking to undo, and closing them up hurts reading */
+:lang(he) :is(h1, h2) {
+  letter-spacing: 0;
+}
+
 p {
   margin: 0;
 }
@@ -92,6 +98,12 @@ code {
   font-size: 0.86em;
 }
 
+/* Code in a sentence reads left to right, inside a Hebrew sentence too */
+:not(pre) > code {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
 /* ========== FOCUS ========== */
 :focus-visible {
   outline: 2px solid var(--peak);
@@ -107,7 +119,7 @@ code {
 .skip-link {
   position: absolute;
   top: 8px;
-  left: 8px;
+  inset-inline-start: 8px;
   z-index: 10;
   padding: 8px 14px;
   border-radius: var(--radius-s);

@@ -6,6 +6,7 @@
  * effect read to make that one pixel: the square a blur averages, or the block a pixelate fills.
  */
 
+import { t } from "../i18n";
 import type { Effect } from "../python/protocol";
 
 export const PATCH = 21;
@@ -42,15 +43,12 @@ export function explain(
   setting: number | null,
   changed: boolean,
 ): string {
-  if (!changed) return "Not in the area being changed, so it is untouched.";
-  if (effect === "blur")
-    return `The average of the ${setting} × ${setting} square around it.`;
-  if (effect === "pixelate")
-    return `The average color of its ${setting} × ${setting} block.`;
-  if (effect === "negative")
-    return "Each channel turned into 255 minus itself.";
-  const amount = setting ?? 0;
-  return `${amount > 0 ? "Plus" : "Minus"} ${Math.abs(amount)} on each channel, kept within 0 to 255.`;
+  const text = t().loupe;
+  if (!changed) return text.untouched;
+  if (effect === "blur") return text.blur(setting ?? 0);
+  if (effect === "pixelate") return text.pixelate(setting ?? 0);
+  if (effect === "negative") return text.negative;
+  return text.brightness(setting ?? 0);
 }
 
 /** The red, green and blue values of the pixel at index, as the loupe prints them */
@@ -129,9 +127,12 @@ export class Loupe {
     }
 
     const index = (y * width + x) * 4;
-    this.text.textContent =
-      `Pixel ${x}, ${y}: ${rgb(before.data, index)} → ${rgb(after.data, index)}. ` +
-      explain(effect, setting, changed);
+    this.text.textContent = `${t().loupe.pixel(
+      x,
+      y,
+      rgb(before.data, index),
+      rgb(after.data, index),
+    )} ${explain(effect, setting, changed)}`;
   }
 
   /** Draws the patch around (x, y) from one canvas, starting at `left`, and marks the center */

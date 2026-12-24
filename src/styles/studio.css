@@ -2,7 +2,9 @@
  * HaarLine: the masthead, the studio, the sections below it, the camera dialog and the footer.
  *
  * The studio is a dark viewer for the photo beside a column of controls. Below 900px the
- * controls move under the photo. Text sections stay left aligned, within a readable measure.
+ * controls move under the photo. Text sections stay aligned to the start of the line (left in
+ * English, right in Hebrew), within a readable measure. The photo frame stays left to right in
+ * both, since a photo has no reading direction and the boxes are placed in image pixels.
  * Magenta is used only for what is in focus: the face boxes, the search, the selected choice.
  */
 
@@ -46,6 +48,12 @@
   display: flex;
   gap: 22px;
   font-weight: 600;
+}
+
+/* The other language, set apart from the section links by a rule */
+.lang-switch {
+  padding-inline-start: 22px;
+  border-inline-start: 1px solid var(--rule);
 }
 
 /* The Menu button and its panel, on narrow screens only (src/menu.ts) */
@@ -141,6 +149,12 @@
   user-select: none;
   touch-action: pan-y;
   cursor: crosshair;
+  direction: ltr;
+}
+
+/* Words on the photo still read in the page's language */
+:lang(he) .frame :is(.split-tag, #loupe-text) {
+  direction: rtl;
 }
 
 .layer {
@@ -559,7 +573,7 @@
 }
 
 .cascade-text {
-  margin-left: auto;
+  margin-inline-start: auto;
   white-space: nowrap;
   color: var(--graphite);
   font-variant-numeric: tabular-nums;
@@ -645,12 +659,20 @@
 .setting output {
   font-variant-numeric: tabular-nums;
   font-weight: 600;
+  /* "41 px" keeps its order on the Hebrew page */
+  direction: ltr;
+  unicode-bidi: isolate;
 }
 
 .setting input {
   grid-column: 1 / -1;
   width: 100%;
   accent-color: var(--peak);
+}
+
+/* The before and after slider moves the line on the photo, which stays left to right */
+#split-value {
+  direction: ltr;
 }
 
 /* --- Buttons --- */
@@ -694,6 +716,7 @@
   margin-top: 14px;
 }
 
+/* Code blocks carry dir in the page: ltr, or auto for the one that waits with a sentence */
 .code {
   max-width: 88ch;
   margin: 22px 0 0;
@@ -758,13 +781,18 @@
   transform-origin: left;
 }
 
+/* The bars grow from the start of the line, which is the right in Hebrew */
+:dir(rtl) .lane-fill {
+  transform-origin: right;
+}
+
 .lane:last-child .lane-fill {
   background: var(--peak);
 }
 
 .lane-time {
   color: var(--graphite);
-  text-align: right;
+  text-align: end;
 }
 
 .race-verdict {
@@ -900,7 +928,7 @@
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 790px) {
   .masthead {
     flex-wrap: wrap;
   }
@@ -961,6 +989,14 @@
     .menu-open .masthead-links a {
       padding: 12px 14px;
       border-radius: var(--radius-s);
+    }
+
+    /* In the panel, the rule above the language link runs across instead of beside it */
+    .menu-open .lang-switch {
+      margin-top: 4px;
+      border-inline-start: 0;
+      border-top: 1px solid var(--rule);
+      border-radius: 0 0 var(--radius-s) var(--radius-s);
     }
   }
 }

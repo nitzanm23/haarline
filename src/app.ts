@@ -10,6 +10,7 @@
  * through AppDeps, so the page tests can run it with fakes.
  */
 
+import { t } from "./i18n";
 import type { Python } from "./python/client";
 import type { Effect, Job, Target } from "./python/protocol";
 import samples from "./samples.json";
@@ -31,7 +32,12 @@ import {
 import { Loupe } from "./studio/loupe";
 import { type Photo, downloadName, shrink } from "./studio/photo";
 import { fill, replayTimes, verdict } from "./studio/race";
-import { EFFECTS, effectInfo, settingText } from "./studio/settings";
+import {
+  EFFECTS,
+  effectInfo,
+  effectWord,
+  settingText,
+} from "./studio/settings";
 import { Stage } from "./studio/stage";
 
 export interface AppDeps {
@@ -166,9 +172,7 @@ export function startApp({
         result = new ImageData(applied.pixels, source.width, source.height);
         stage.showResult(result);
         code.textContent = call;
-        setStatus(
-          `${versions} · apply_effect ran in ${Math.round(applied.ms)} ms`,
-        );
+        setStatus(t().status.applied(versions, applied.ms));
         download.disabled = false;
       }
     } catch (error) {
@@ -220,7 +224,7 @@ export function startApp({
         detection.cascade,
         chosen?.[2],
       );
-      setStatus(`${versions} · detect_faces ran in ${Math.round(ms)} ms`);
+      setStatus(t().status.detected(versions, ms));
       await run();
     } catch (error) {
       hunt.hidden = true;
@@ -261,7 +265,9 @@ export function startApp({
     label.innerHTML = `<input type="radio" name="sample" value="${sample.id}" />
       <img src="${base}samples/${sample.id}-thumb.webp" alt="" width="80" height="80"
         loading="${index === 0 ? "eager" : "lazy"}" />
-      <span>${sample.label}</span>`;
+      <span></span>`;
+    label.lastElementChild!.textContent =
+      t().samples[sample.id] ?? sample.label;
     samplesBox.append(label);
   }
 
@@ -290,8 +296,7 @@ export function startApp({
       clearSamples();
       await usePhoto(next);
     } catch {
-      foundNote.textContent =
-        "That file could not be opened as a photo. Try a JPEG, PNG or WebP.";
+      foundNote.textContent = t().unreadable;
     }
   }
 
@@ -331,7 +336,8 @@ export function startApp({
   for (const info of EFFECTS) {
     const label = doc.createElement("label");
     label.innerHTML = `<input type="radio" name="effect" value="${info.effect}"
-      ${info.effect === effect ? "checked" : ""} /><span>${info.label}</span>`;
+      ${info.effect === effect ? "checked" : ""} /><span></span>`;
+    label.lastElementChild!.textContent = effectWord(info.label);
     effectsBox.append(label);
   }
 
@@ -340,7 +346,7 @@ export function startApp({
     settingBox.hidden = !info;
     if (!info) return;
     const value = settings.get(effect) ?? info.start;
-    settingLabel.textContent = info.label;
+    settingLabel.textContent = effectWord(info.label);
     settingInput.min = String(info.min);
     settingInput.max = String(info.max);
     settingInput.step = String(info.step);
@@ -416,8 +422,7 @@ export function startApp({
   // --- Loops or arrays ---
   raceButton.addEventListener("click", async () => {
     if (!photo || stage.current.length === 0) {
-      $("race-verdict").textContent =
-        "Find a face or draw a box first, so there is work to time.";
+      $("race-verdict").textContent = t().race.needBox;
       return;
     }
     raceButton.disabled = true;
@@ -426,7 +431,7 @@ export function startApp({
     const loopsTime = $("time-loops");
     const arraysTime = $("time-arrays");
     for (const bar of [loopsBar, arraysBar]) bar.style.transform = "scaleX(0)";
-    loopsTime.textContent = arraysTime.textContent = "Running…";
+    loopsTime.textContent = arraysTime.textContent = t().race.running;
     $("race-verdict").textContent = "";
     const small = shrink(photo, RACE_SIDE);
     const smallBoxes = stage.current.map((box) => scaleBox(box, photo!, small));
@@ -438,10 +443,10 @@ export function startApp({
       loopsTime.textContent = arraysTime.textContent = "";
       await Promise.all([
         fill(arraysBar, replay.share, replay.arrays, reduceMotion).then(() => {
-          arraysTime.textContent = `${timed.arrayMs.toFixed(1)} ms`;
+          arraysTime.textContent = t().ms(timed.arrayMs, 1);
         }),
         fill(loopsBar, 1, replay.loops, reduceMotion).then(() => {
-          loopsTime.textContent = `${Math.round(timed.loopMs).toLocaleString("en")} ms`;
+          loopsTime.textContent = t().ms(timed.loopMs);
         }),
       ]);
       $("race-verdict").textContent = verdict(
@@ -468,25 +473,24 @@ export function startApp({
       const { python: py, numpy, haarline } = ready.versions;
       versions = `Python ${py} · NumPy ${numpy} · haarline ${haarline}`;
       raceButton.disabled = false;
-      setStatus(
-        `${versions} · loading OpenCV for face detection (11 MB, once)…`,
-      );
+      setStatus(t().status.loadingOpenCV(versions));
       try {
         const warmed = await python.warm();
         opencvReady = true;
         versions = `Python ${py} · NumPy ${numpy} · OpenCV ${warmed.opencv}`;
-        setStatus(`${versions} · ready`);
+        setStatus(t().status.ready(versions));
         detectButton.disabled = false;
         if (searchWaiting) await findFaces();
       } catch (error) {
         setStatus(
-          `OpenCV could not load: ${error instanceof Error ? error.message : error}`,
+          t().status.opencvFailed(
+            error instanceof Error ? error.message : String(error),
+          ),
           true,
         );
       }
     },
-    (error: Error) =>
-      setStatus(`Python could not start: ${error.message}`, true),
+    (error: Error) => setStatus(t().status.pythonFailed(error.message), true),
   );
 
   const first = useSample(samples[0]!.id);

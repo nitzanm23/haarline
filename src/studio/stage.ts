@@ -6,6 +6,7 @@
  * moved and removed with the keyboard as well as with the pointer.
  */
 
+import { t } from "../i18n";
 import {
   type Box,
   type Size,
@@ -123,8 +124,11 @@ export class Stage {
         element.setAttribute("role", "group");
         element.dataset.index = String(index);
         element.innerHTML = `<span class="box-handle"></span>
-          <button type="button" class="box-remove" aria-label="Remove box ${index + 1}"
-            tabindex="-1">×</button>`;
+          <button type="button" class="box-remove" tabindex="-1">×</button>`;
+        element.lastElementChild?.setAttribute(
+          "aria-label",
+          t().box.remove(index + 1),
+        );
         this.layer.append(element);
       }
       element.style.left = `${(box.x / width) * 100}%`;
@@ -133,8 +137,7 @@ export class Stage {
       element.style.height = `${(box.height / height) * 100}%`;
       element.setAttribute(
         "aria-label",
-        `Box ${index + 1}: ${box.width} by ${box.height} pixels at ${box.x}, ${box.y}. ` +
-          "Arrow keys move it, Shift and the arrow keys resize it, Delete removes it.",
+        t().box.label(index + 1, box.width, box.height, box.x, box.y),
       );
     });
   }

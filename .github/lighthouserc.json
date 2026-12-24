@@ -3,7 +3,10 @@
     "collect": {
       "startServerCommand": "npx vite preview --port 4173 --strictPort",
       "startServerReadyPattern": "Local",
-      "url": ["http://localhost:4173/haarline/"],
+      "url": [
+        "http://localhost:4173/haarline/",
+        "http://localhost:4173/haarline/he/"
+      ],
       "numberOfRuns": 3
     },
     "assert": {

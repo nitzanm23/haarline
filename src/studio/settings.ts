@@ -5,14 +5,19 @@
  * and fails if the two ever differ.
  */
 
+import { t } from "../i18n";
+import type { Messages } from "../i18n";
 import type { Effect } from "../python/protocol";
+
+type EffectWord = keyof Messages["effects"];
 
 export interface EffectInfo {
   effect: Effect;
-  label: string;
+  /** The effect's name in the messages (i18n/messages.ts) */
+  label: EffectWord;
   /** What the slider controls, or null for an effect with no setting */
   setting: {
-    label: string;
+    label: EffectWord;
     min: number;
     max: number;
     step: number;
@@ -23,25 +28,28 @@ export interface EffectInfo {
 export const EFFECTS: EffectInfo[] = [
   {
     effect: "blur",
-    label: "Blur",
-    setting: { label: "Blur size", min: 3, max: 61, step: 2, start: 41 },
+    label: "blur",
+    setting: { label: "blurSize", min: 3, max: 61, step: 2, start: 41 },
   },
   {
     effect: "pixelate",
-    label: "Pixelate",
-    setting: { label: "Block size", min: 2, max: 96, step: 1, start: 24 },
+    label: "pixelate",
+    setting: { label: "blockSize", min: 2, max: 96, step: 1, start: 24 },
   },
-  { effect: "negative", label: "Negative", setting: null },
+  { effect: "negative", label: "negative", setting: null },
   {
     effect: "brightness",
-    label: "Brightness",
-    setting: { label: "Amount", min: -120, max: 120, step: 1, start: 50 },
+    label: "brightness",
+    setting: { label: "amount", min: -120, max: 120, step: 1, start: 50 },
   },
 ];
 
 /** The label and range of an effect */
 export const effectInfo = (effect: Effect): EffectInfo =>
   EFFECTS.find((info) => info.effect === effect) ?? EFFECTS[0]!;
+
+/** A name from EffectInfo, in the page's language */
+export const effectWord = (word: EffectWord): string => t().effects[word];
 
 /** The setting's value as shown next to the slider */
 export function settingText(effect: Effect, value: number): string {

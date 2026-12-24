@@ -6,6 +6,8 @@
  * bar runs on to the end. The loops lane takes between 0.6 and 4 seconds, whatever the real time.
  */
 
+import { t } from "../i18n";
+
 /** The longest the loops lane takes to fill, so a slow device does not wait forever */
 export const LONGEST_MS = 4000;
 
@@ -25,10 +27,7 @@ export function verdict(
   pixels: number,
 ) {
   const times = Math.round(loopMs / Math.max(arrayMs, 0.01));
-  const check = same
-    ? `and every one of the ${pixels.toLocaleString("en")} pixels matches.`
-    : "but the pixels differ.";
-  return `The arrays were ${times.toLocaleString("en")} times faster, ${check}`;
+  return t().race.verdict(times, pixels, same);
 }
 
 /** Grows a bar to `share` of its track over the given time. Resolves when it stops */
