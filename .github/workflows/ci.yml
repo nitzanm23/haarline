@@ -1,7 +1,7 @@
-# CI/CD for HaarLine
+# CI/CD for HaarLine.
 #
 # On every push to main:  Python + site checks  ->  package dist/  ->  deploy to GitHub Pages
-# On every pull request:  the same checks only (nothing is published)
+# On every pull request:  the same checks only (nothing is published).
 #
 # One-time setup in the repository: Settings -> Pages -> Source: "GitHub Actions".
 
@@ -62,13 +62,13 @@ jobs:
       - name: Run the tests
         run: pytest
 
-      # Every cell must run without an error, as it does in Colab
+      # Every cell must run without an error, as it does in Colab.
       - name: Run the notebook
         if: matrix.python-version == '3.14'
         working-directory: notebook
         run: jupyter execute haarline.ipynb
 
-      # The page's list of sample photos must match the photos in samples/
+      # The page's list of sample photos must match the photos in samples/.
       - name: Check the website's sample list is up to date
         if: matrix.python-version == '3.14'
         working-directory: .

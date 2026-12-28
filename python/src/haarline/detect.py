@@ -66,7 +66,7 @@ def detect_faces(image: Image, min_neighbors: int = 5) -> Detection:
         if cascade.empty():
             continue
         start = time.perf_counter()
-        # detectMultiScale2 also returns how many hits each face collected
+        # detectMultiScale2 also returns how many hits each face collected.
         found, hits = cascade.detectMultiScale2(
             gray, scaleFactor=1.1, minNeighbors=min_neighbors, minSize=(smallest, smallest)
         )

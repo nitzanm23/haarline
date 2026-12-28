@@ -31,7 +31,7 @@ def test_each_sample_face_is_found_once_by_the_expected_cascade(
     assert found.cascade == cascade
     assert len(found.boxes) == 1
     face = found.boxes[0]
-    # Within 20 pixels of where the face is, so a new OpenCV version can move it a little
+    # Within 20 pixels of where the face is, so a new OpenCV version can move it a little.
     assert abs(face.x + face.width // 2 - center[0]) <= 20
     assert abs(face.y + face.height // 2 - center[1]) <= 20
 
@@ -89,7 +89,7 @@ def test_compare_times_both_versions_and_checks_they_match() -> None:
 
 
 def test_all_four_cascades_run_and_the_strongest_face_wins() -> None:
-    # In the astronaut photo every cascade finds something, and the human face is the strongest
+    # In the astronaut photo every cascade finds something, and the human face is the strongest.
     found = detect_faces(load_image(SAMPLES / "astronaut.jpg"))
     assert [attempt.cascade for attempt in found.attempts] == list(CASCADES)
     assert all(attempt.found >= 1 for attempt in found.attempts)

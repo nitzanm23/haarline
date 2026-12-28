@@ -13,7 +13,7 @@ import type { Python } from "../src/python/client";
 import type { Detection, Job } from "../src/python/protocol";
 import type { Photo } from "../src/studio/photo";
 
-// happy-dom has no ImageData, which the studio uses for the result
+// happy-dom has no ImageData, which the studio uses for the result.
 class FakeImageData {
   constructor(
     public data: Uint8ClampedArray,
@@ -24,7 +24,7 @@ class FakeImageData {
 vi.stubGlobal("ImageData", FakeImageData);
 
 const html = readFileSync("index.html", "utf8");
-// The page without its script tag: the test starts the studio itself, with a fake Python
+// The page without its script tag: the test starts the studio itself, with a fake Python.
 const body = html
   .slice(html.indexOf("<body>") + 6, html.indexOf("</body>"))
   .replace(/<script[\s\S]*?<\/script>/g, "");

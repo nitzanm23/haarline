@@ -13,7 +13,7 @@ export const PATCH = 21;
 export const ZOOM = 7;
 const SIDE = PATCH * ZOOM;
 
-/** The square of source pixels the effect used for the pixel at (x, y), in patch coordinates */
+/** The square of source pixels the effect used for the pixel at (x, y), in patch coordinates. */
 export function effectWindow(
   effect: Effect,
   setting: number | null,
@@ -22,12 +22,12 @@ export function effectWindow(
 ): { left: number; top: number; size: number } | null {
   const half = Math.floor(PATCH / 2);
   if (effect === "blur" && setting) {
-    // The blur averages a setting x setting square centered on the pixel
+    // The blur averages a setting x setting square centered on the pixel.
     const left = half - Math.floor(setting / 2);
     return { left, top: left, size: setting };
   }
   if (effect === "pixelate" && setting) {
-    // Blocks start at multiples of the block size, counted from the top left of the photo
+    // Blocks start at multiples of the block size, counted from the top left of the photo.
     return {
       left: half - (x % setting),
       top: half - (y % setting),
@@ -37,7 +37,7 @@ export function effectWindow(
   return null;
 }
 
-/** One line on what the effect did to the pixel under the pointer */
+/** One line on what the effect did to the pixel under the pointer. */
 export function explain(
   effect: Effect,
   setting: number | null,
@@ -51,10 +51,11 @@ export function explain(
   return text.brightness(setting ?? 0);
 }
 
-/** The red, green and blue values of the pixel at index, as the loupe prints them */
+/** The red, green and blue values of the pixel at index, as the loupe prints them. */
 export const rgb = (data: Uint8ClampedArray, index: number) =>
   `${data[index]}, ${data[index + 1]}, ${data[index + 2]}`;
 
+/** Shows the real pixels under the pointer, before and after, magnified. */
 export class Loupe {
   private context: CanvasRenderingContext2D | null;
 
@@ -108,7 +109,7 @@ export class Loupe {
       this.patch(context, afterCanvas, x, y, SIDE + 8);
       const window = changed ? effectWindow(effect, setting, x, y) : null;
       if (window) {
-        // Clipped to the patch, since a big blur reads more pixels than the loupe shows
+        // Clipped to the patch, since a big blur reads more pixels than the loupe shows.
         context.save();
         context.beginPath();
         context.rect(0, 0, SIDE, SIDE);
@@ -135,7 +136,7 @@ export class Loupe {
     )} ${explain(effect, setting, changed)}`;
   }
 
-  /** Draws the patch around (x, y) from one canvas, starting at `left`, and marks the center */
+  /** Draws the patch around (x, y) from one canvas, starting at `left`, and marks the center. */
   private patch(
     context: CanvasRenderingContext2D,
     source: HTMLCanvasElement,

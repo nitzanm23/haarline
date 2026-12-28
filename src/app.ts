@@ -45,15 +45,15 @@ export interface AppDeps {
   python: Python;
   loadPhoto(source: Blob, name: string): Promise<Photo>;
   fetchBlob(url: string): Promise<Blob>;
-  /** The base URL the site is served from, such as /haarline/ */
+  /** The base URL the site is served from, such as /haarline/. */
   base: string;
   reduceMotion: boolean;
 }
 
-/** The size of the photo copy the loop version is timed on */
+/** The size of the photo copy the loop version is timed on. */
 const RACE_SIDE = 320;
 
-/** Starts the studio with its page, its Python and its photo loader, passed in for the tests */
+/** Starts the studio with its page, its Python and its photo loader, passed in for the tests. */
 export function startApp({
   doc,
   python,
@@ -137,7 +137,7 @@ export function startApp({
   ): Job => ({
     width: source.width,
     height: source.height,
-    // A copy, since the buffer moves to the worker and the original is still shown
+    // A copy, since the buffer moves to the worker and the original is still shown.
     pixels: copyPixels(source),
     boxes: boxes.map(toTuple),
     effect,
@@ -148,7 +148,7 @@ export function startApp({
   let running = false;
   let again = false;
 
-  /** Sends the current state to Python, or marks it to be sent when the running job ends */
+  /** Sends the current state to Python, or marks it to be sent when the running job ends. */
   async function run() {
     const boxes = stage.current;
     if (!photo) return;
@@ -240,7 +240,7 @@ export function startApp({
   $<HTMLButtonElement>("add-box").addEventListener("click", () => {
     if (!photo) return;
     const box = centerBox(photo);
-    // Each new box steps down and right a little, so boxes added in a row do not cover each other
+    // Each new box steps down and right a little, so boxes added in a row do not cover each other.
     const step = (stage.current.length % 4) * Math.round(box.width / 6);
     stage.setBoxes([
       ...stage.current,

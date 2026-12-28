@@ -16,7 +16,7 @@ import {
   toImagePoint,
 } from "./geometry";
 
-/** How far one arrow key press moves or resizes a box, in image pixels */
+/** How far one arrow key press moves or resizes a box, in image pixels. */
 const KEY_STEP = 8;
 
 type Drag =
@@ -26,16 +26,17 @@ type Drag =
   | { kind: "split" };
 
 export interface StageEvents {
-  /** The boxes changed. `done` is false while a drag is still going */
+  /** The boxes changed. `done` is false while a drag is still going. */
   onBoxes(boxes: Box[], done: boolean): void;
   onSplit(percent: number): void;
-  /** The pointer moved over the photo (in image pixels), or left it */
+  /** The pointer moved over the photo (in image pixels), or left it. */
   onPointer?(point: { x: number; y: number } | null): void;
 }
 
-/** How a new set of boxes arrives: drawn by hand, found by OpenCV, or suggested */
+/** How a new set of boxes arrives: drawn by hand, found by OpenCV, or suggested. */
 export type BoxLook = "plain" | "found" | "suggested";
 
+/** The photo on screen: the result, the original above it up to the line, and the face boxes. */
 export class Stage {
   size: Size = { width: 1, height: 1 };
   private boxes: Box[] = [];
@@ -63,7 +64,7 @@ export class Stage {
     });
   }
 
-  /** Shows a new photo. The result starts as a copy of it until Python answers */
+  /** Shows a new photo. The result starts as a copy of it until Python answers. */
   show(pixels: ImageData) {
     this.size = { width: pixels.width, height: pixels.height };
     for (const canvas of [this.after, this.before]) {
@@ -112,7 +113,7 @@ export class Stage {
 
   private drawBoxes() {
     const { width, height } = this.size;
-    // Reuse the elements, so a box being dragged or focused stays the same element
+    // Reuse the elements, so a box being dragged or focused stays the same element.
     while (this.layer.children.length > this.boxes.length)
       this.layer.lastElementChild?.remove();
     this.boxes.forEach((box, index) => {
@@ -182,7 +183,7 @@ export class Stage {
       return;
     }
     if (drag.kind === "draw") {
-      // A click without a real drag should not replace the boxes with a tiny one
+      // A click without a real drag should not replace the boxes with a tiny one.
       if (Math.hypot(now.x - drag.start.x, now.y - drag.start.y) < 6) return;
       this.boxes = [boxFromCorners(drag.start, now, this.size)];
     } else {

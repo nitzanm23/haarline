@@ -10,7 +10,7 @@
 export type Lang = "en" | "he";
 
 export interface Messages {
-  /** BCP 47 tag for number formatting */
+  /** BCP 47 tag for number formatting. */
   locale: string;
   ms(ms: number, digits?: number): string;
   status: {
@@ -21,10 +21,10 @@ export interface Messages {
     opencvFailed(reason: string): string;
     pythonFailed(reason: string): string;
   };
-  /** The sample photos, by id in samples.json */
+  /** The sample photos, by id in samples.json. */
   samples: Record<string, string>;
   cascades: {
-    /** The cascades, by their file in detect.py */
+    /** The cascades, by their file in detect.py. */
     names: Record<string, string>;
     notRun: string;
     none(time: string): string;
@@ -171,10 +171,10 @@ export const en: Messages = {
 
 const h = numberIn("he");
 
-/** Hebrew addresses the reader in the plural, which is the usual gender neutral form */
+/** Hebrew addresses the reader in the plural, which is the usual gender neutral form. */
 export const he: Messages = {
   locale: "he",
-  // Isolated left to right, or a Hebrew line would show "ms 50"
+  // Isolated left to right, or a Hebrew line would show "ms 50".
   ms: (ms, digits = 0) => `\u2066${h(ms, digits)} ms\u2069`,
   status: {
     loadingOpenCV: (versions) =>
@@ -229,7 +229,7 @@ export const he: Messages = {
     brightness: (amount) =>
       `${amount > 0 ? "תוספת של" : "הפחתה של"} ${Math.abs(amount)} בכל ערוץ, בתוך הטווח 0 עד 255.`,
     pixel: (x, y, before, after) =>
-      // Isolated left to right, so the before → after values read in order
+      // Isolated left to right, so the before → after values read in order.
       `פיקסל ${x}, ${y}: \u2066${before} → ${after}\u2069.`,
   },
   race: {

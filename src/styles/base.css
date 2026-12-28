@@ -73,7 +73,7 @@ h3 {
   font-weight: 700;
 }
 
-/* Hebrew letters have no tight tracking to undo, and closing them up hurts reading */
+/* Hebrew letters have no tight tracking to undo, and closing them up hurts reading. */
 :lang(he) :is(h1, h2) {
   letter-spacing: 0;
 }
@@ -98,7 +98,7 @@ code {
   font-size: 0.86em;
 }
 
-/* Code in a sentence reads left to right, inside a Hebrew sentence too */
+/* Code in a sentence reads left to right, inside a Hebrew sentence too. */
 :not(pre) > code {
   direction: ltr;
   unicode-bidi: isolate;
@@ -111,7 +111,7 @@ code {
 }
 
 /* ========== HELPERS ========== */
-/* hidden always hides, whatever display a component's own rule sets */
+/* hidden always hides, whatever display a component's own rule sets. */
 [hidden] {
   display: none !important;
 }

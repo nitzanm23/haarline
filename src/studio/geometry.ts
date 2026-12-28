@@ -16,13 +16,13 @@ export interface Size {
   height: number;
 }
 
-/** Smaller boxes are hard to see and to grab */
+/** Smaller boxes are hard to see and to grab. */
 export const MIN_BOX = 12;
 
 const clamp = (value: number, low: number, high: number) =>
   Math.min(high, Math.max(low, value));
 
-/** The box between two dragged corners, in any direction, kept inside the image */
+/** The box between two dragged corners, in any direction, kept inside the image. */
 export function boxFromCorners(
   a: { x: number; y: number },
   b: { x: number; y: number },
@@ -43,7 +43,7 @@ export function boxFromCorners(
   return { x: left, y: top, width: right - left, height: bottom - top };
 }
 
-/** Moves a box without letting any part of it leave the image */
+/** Moves a box without letting any part of it leave the image. */
 export function moveBox(box: Box, dx: number, dy: number, image: Size): Box {
   return {
     ...box,
@@ -52,7 +52,7 @@ export function moveBox(box: Box, dx: number, dy: number, image: Size): Box {
   };
 }
 
-/** Grows or shrinks a box from its bottom right corner */
+/** Grows or shrinks a box from its bottom right corner. */
 export function resizeBox(box: Box, dw: number, dh: number, image: Size): Box {
   return {
     ...box,
@@ -61,7 +61,7 @@ export function resizeBox(box: Box, dw: number, dh: number, image: Size): Box {
   };
 }
 
-/** A point on screen, inside the element showing the photo, in image pixels */
+/** A point on screen, inside the element showing the photo, in image pixels. */
 export function toImagePoint(
   clientX: number,
   clientY: number,
@@ -82,7 +82,7 @@ export function toImagePoint(
   };
 }
 
-/** The same box on an image scaled to another size */
+/** The same box on an image scaled to another size. */
 export function scaleBox(box: Box, from: Size, to: Size): Box {
   const sx = to.width / from.width;
   const sy = to.height / from.height;
@@ -96,7 +96,7 @@ export function scaleBox(box: Box, from: Size, to: Size): Box {
   };
 }
 
-/** A box as the [x, y, width, height] tuple Python reads */
+/** A box as the [x, y, width, height] tuple Python reads. */
 export const toTuple = (box: Box): BoxTuple => [
   box.x,
   box.y,
@@ -104,7 +104,7 @@ export const toTuple = (box: Box): BoxTuple => [
   box.height,
 ];
 
-/** A box back from the tuple Python returns */
+/** A box back from the tuple Python returns. */
 export const fromTuple = ([x, y, width, height]: BoxTuple): Box => ({
   x,
   y,
@@ -112,7 +112,7 @@ export const fromTuple = ([x, y, width, height]: BoxTuple): Box => ({
   height,
 });
 
-/** A starting box for a photo with no face found: a square in the middle, a third of its size */
+/** A starting box for a photo with no face found: a square in the middle, a third of its size. */
 export function centerBox(image: Size): Box {
   const side = Math.round(Math.min(image.width, image.height) / 3);
   return {

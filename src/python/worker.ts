@@ -78,7 +78,7 @@ async function start(): Promise<PyodideAPI> {
   return python;
 }
 
-/** Installs OpenCV once. Later calls wait for the same install */
+/** Installs OpenCV once. Later calls wait for the same install. */
 function loadOpenCV(python: PyodideAPI) {
   opencv ??= (async () => {
     const started = performance.now();
@@ -89,7 +89,7 @@ function loadOpenCV(python: PyodideAPI) {
   return opencv;
 }
 
-/** The arguments every Python function starts with */
+/** The arguments every Python function starts with. */
 const photoArgs = (photo: Pixels) => [new Uint8Array(photo.pixels), photo.width, photo.height];
 
 const ready = start();
@@ -138,7 +138,7 @@ self.onmessage = async (event: MessageEvent<Request>) => {
       post({ kind: "warmed", id: request.id, opencv: version, loadMs });
     }
   } catch (error) {
-    // Python errors carry the whole traceback. The page shows only its last line
+    // Python errors carry the whole traceback. The page shows only its last line.
     const text = error instanceof Error ? error.message : String(error);
     const lines = text.trim().split("\n");
     post({ kind: "error", id: request.id, message: lines[lines.length - 1] ?? text });

@@ -8,18 +8,18 @@
 
 import { t } from "../i18n";
 
-/** The longest the loops lane takes to fill, so a slow device does not wait forever */
+/** The longest the loops lane takes to fill, so a slow device does not wait forever. */
 export const LONGEST_MS = 4000;
 
-/** How long the replay takes, and how far the arrays bar goes (the loops bar goes all the way) */
+/** How long the replay takes, and how far the arrays bar goes (the loops bar goes all the way). */
 export function replayTimes(loopMs: number, arrayMs: number) {
   const loops = Math.min(LONGEST_MS, Math.max(600, loopMs));
-  // At least 1%, so the arrays bar stays visible when it was a thousand times faster
+  // At least 1%, so the arrays bar stays visible when it was a thousand times faster.
   const share = Math.min(1, Math.max(0.01, arrayMs / Math.max(loopMs, 0.001)));
   return { loops, arrays: loops * share, share };
 }
 
-/** The line under the race: how many times faster the arrays were, and if every pixel matched */
+/** The line under the race: how many times faster the arrays were, and if every pixel matched. */
 export function verdict(
   loopMs: number,
   arrayMs: number,
@@ -30,7 +30,7 @@ export function verdict(
   return t().race.verdict(times, pixels, same);
 }
 
-/** Grows a bar to `share` of its track over the given time. Resolves when it stops */
+/** Grows a bar to `share` of its track over the given time. Resolves when it stops. */
 export function fill(
   bar: HTMLElement,
   share: number,

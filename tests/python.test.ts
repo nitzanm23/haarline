@@ -37,7 +37,7 @@ beforeAll(async () => {
       `/home/pyodide/haarline/${name}`,
       readFileSync(`python/src/haarline/${name}`, "utf8"),
     );
-  // Loaded last, so the first test can check the package works without it
+  // Loaded last, so the first test can check the package works without it.
   python.globals.set("opencv_wheel", resolve("public/python", runtime.opencv));
 }, 120_000);
 
@@ -50,7 +50,7 @@ describe("haarline in Pyodide", () => {
   });
 
   it("changes only the pixels outside the box, and gives back opaque RGBA", () => {
-    // A 4 x 2 image of gray 100, with a box over its left half
+    // A 4 x 2 image of gray 100, with a box over its left half.
     python.globals.set("pixels", new Uint8Array(4 * 2 * 4).fill(100));
     const out = python
       .runPython(
@@ -102,7 +102,7 @@ json.dumps(detect_rgba(rgba.tobytes(), rgba.shape[1], rgba.shape[0]))`) as strin
       ) as { boxes: number[][]; cascade: string; attempts: unknown[] };
       expect(found.boxes, sample.id).toHaveLength(1);
       expect(found.attempts, sample.id).toHaveLength(4);
-      // A person must never be called a cat, or a cat a person
+      // A person must never be called a cat, or a cat a person.
       expect(found.cascade, sample.id).toBe(expected[sample.id]);
     }
   }, 120_000);

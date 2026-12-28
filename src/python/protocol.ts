@@ -4,10 +4,10 @@
 
 export type Effect = "blur" | "pixelate" | "negative" | "brightness";
 export type Target = "inside" | "outside";
-/** x, y, width, height in image pixels */
+/** x, y, width, height in image pixels. */
 export type BoxTuple = [number, number, number, number];
 
-/** A photo's pixels as a canvas gives them: four bytes per pixel, red, green, blue, alpha */
+/** A photo's pixels as a canvas gives them: four bytes per pixel, red, green, blue, alpha. */
 export interface Pixels {
   width: number;
   height: number;
@@ -21,7 +21,7 @@ export interface Job extends Pixels {
   setting: number | null;
 }
 
-/** One cascade OpenCV tried: its file name, how many faces it found, and the time it took */
+/** One cascade OpenCV tried: its file name, how many faces it found, and the time it took. */
 export type Attempt = [
   cascade: string,
   found: number,
@@ -37,10 +37,10 @@ export interface Detection {
 
 export type Request =
   | { kind: "apply"; id: number; job: Job }
-  /** The same job twice: once with the loop version, once with the array version */
+  /** The same job twice: once with the loop version, once with the array version. */
   | { kind: "compare"; id: number; job: Job }
   | { kind: "detect"; id: number; photo: Pixels }
-  /** Loads OpenCV ahead of time, so the first search does not wait for it */
+  /** Loads OpenCV ahead of time, so the first search does not wait for it. */
   | { kind: "warm"; id: number };
 
 export interface Versions {

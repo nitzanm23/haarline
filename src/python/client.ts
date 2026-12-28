@@ -28,7 +28,7 @@ export interface Warmed {
   loadMs: number;
 }
 
-/** What the page needs from Python, so the page tests can pass a fake one */
+/** What the page needs from Python, so the page tests can pass a fake one. */
 export interface Python {
   readonly ready: Promise<{ versions: Versions; startMs: number }>;
   apply(job: Job): Promise<Applied>;
@@ -37,7 +37,7 @@ export interface Python {
   warm(): Promise<Warmed>;
 }
 
-/** The part of Worker the client uses, so tests can pass a fake one */
+/** The part of Worker the client uses, so tests can pass a fake one. */
 export interface WorkerLike {
   postMessage(message: Request, transfer: Transferable[]): void;
   onmessage: ((event: MessageEvent<Reply>) => void) | null;
@@ -48,6 +48,7 @@ type Pending = {
   reject: (error: Error) => void;
 };
 
+/** Calls into the Python worker, one job at a time, and resolves each call with its answer. */
 export class PythonClient implements Python {
   readonly ready: Promise<{ versions: Versions; startMs: number }>;
   private nextId = 1;

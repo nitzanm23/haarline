@@ -19,7 +19,7 @@ export default defineConfig({
     target: "es2022",
     sourcemap: false,
   },
-  // Vitest reads this file too. Page tests opt into a simulated browser per file
+  // Vitest reads this file too. Page tests opt into a simulated browser per file.
   test: {
     include: ["tests/**/*.test.ts"],
     environment: "node",

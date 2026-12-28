@@ -4,16 +4,16 @@
 
 import type { Size } from "./geometry";
 
-/** The longest side Python works on. Bigger photos are scaled down first, like the notebook */
+/** The longest side Python works on. Bigger photos are scaled down first, like the notebook. */
 export const MAX_SIDE = 1280;
 
 export interface Photo extends Size {
-  /** RGBA bytes, kept unchanged as the "before" image */
+  /** RGBA bytes, kept unchanged as the "before" image. */
   pixels: ImageData;
   name: string;
 }
 
-/** The size a photo is scaled to, at most max on its long side and never larger */
+/** The size a photo is scaled to, at most max on its long side and never larger. */
 export function fitSize(width: number, height: number, max = MAX_SIDE): Size {
   const scale = Math.min(1, max / Math.max(width, height));
   return {
@@ -22,7 +22,7 @@ export function fitSize(width: number, height: number, max = MAX_SIDE): Size {
   };
 }
 
-/** Decodes an image file or URL, turned upright from its EXIF data, at most MAX_SIDE wide */
+/** Decodes an image file or URL, turned upright from its EXIF data, at most MAX_SIDE wide. */
 export async function loadPhoto(
   source: Blob,
   name: string,
@@ -47,7 +47,7 @@ export async function loadPhoto(
   };
 }
 
-/** A smaller copy of a photo, for timing the slow loop version */
+/** A smaller copy of a photo, for timing the slow loop version. */
 export function shrink(photo: Photo, max: number): Photo {
   const size = fitSize(photo.width, photo.height, max);
   const source = document.createElement("canvas");
@@ -67,7 +67,7 @@ export function shrink(photo: Photo, max: number): Photo {
   };
 }
 
-/** A safe file name for the download, from the photo's name and the effect */
+/** A safe file name for the download, from the photo's name and the effect. */
 export function downloadName(photoName: string, effect: string): string {
   const base =
     photoName

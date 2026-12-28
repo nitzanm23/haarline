@@ -23,7 +23,7 @@ import { verdict } from "../src/studio/race";
 const source = readFileSync("index.html", "utf8");
 const hebrew = localizePage(source, PAGE_HE);
 
-/** Every key the page asks for, from data-i18n and data-i18n-attr */
+/** Every key the page asks for, from data-i18n and data-i18n-attr. */
 function pageKeys(html: string): Set<string> {
   const keys = new Set<string>();
   for (const [, key] of html.matchAll(/data-i18n="([^"]+)"/g)) keys.add(key!);
@@ -79,7 +79,7 @@ describe("the Hebrew page", () => {
   });
 
   it("leaves no translation markers on either page", () => {
-    // Markers as attributes, not the page comment that explains them
+    // Markers as attributes, not the page comment that explains them.
     const marker = /\sdata-(?:i18n(?:-attr)?="|en-only[\s=>])/;
     expect(source).toMatch(marker);
     expect(hebrew).not.toMatch(marker);
@@ -95,7 +95,7 @@ describe("the Hebrew page", () => {
 describe("the first visit script", () => {
   const script = source.match(/<script data-en-only>([\s\S]*?)<\/script>/)![1]!;
 
-  /** Runs the script as a browser would, and returns where it sent the visitor */
+  /** Runs the script as a browser would, and returns where it sent the visitor. */
   function visit(languages: string[], stored: string | null) {
     let sentTo: string | null = null;
     runInNewContext(script, {
@@ -141,9 +141,9 @@ describe("the first visit script", () => {
 });
 
 describe("the studio's messages", () => {
-  /** Every string a catalog makes, calling each function with sample values */
+  /** Every string a catalog makes, calling each function with sample values. */
   function everyString(messages: Messages): string[] {
-    // Works as the number 7 and as the text "7", for parameters of either kind
+    // Works as the number 7 and as the text "7", for parameters of either kind.
     const seven = new String("7");
     const out: string[] = [];
     const walk = (value: unknown): void => {

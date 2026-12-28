@@ -7,6 +7,7 @@
 
 import { t } from "../i18n";
 
+/** Takes one photo with the device's camera and stops the stream right after. */
 export class Camera {
   private stream: MediaStream | null = null;
 
@@ -50,7 +51,7 @@ export class Camera {
     }
   }
 
-  /** The current frame as a PNG, or null if the camera is not running */
+  /** The current frame as a PNG, or null if the camera is not running. */
   async capture(): Promise<Blob | null> {
     const { videoWidth: width, videoHeight: height } = this.video;
     if (!this.stream || !width || !height) return null;
@@ -59,7 +60,7 @@ export class Camera {
     canvas.height = height;
     const context = canvas.getContext("2d");
     if (!context) return null;
-    // Flip it like the preview, so the photo looks the way it did on screen
+    // Flip it like the preview, so the photo looks the way it did on screen.
     context.translate(width, 0);
     context.scale(-1, 1);
     context.drawImage(this.video, 0, 0, width, height);

@@ -20,7 +20,7 @@ describe("the cascade list", () => {
   });
 
   it("marks the chosen cascade, the weaker ones, and the ones that found nothing", () => {
-    // The portrait as the page's OpenCV sees it: a cat cascade finds a weak face too
+    // The portrait as the page's OpenCV sees it: a cat cascade finds a weak face too.
     const rows = resultRows(
       [
         ["haarcascade_frontalcatface.xml", 1, 9, 58.2],
@@ -59,7 +59,7 @@ describe("the loupe", () => {
   });
 
   it("outlines the block a pixel belongs to when pixelating", () => {
-    // Pixel 26 with blocks of 8 sits 2 pixels into its block, so the block starts 2 left
+    // Pixel 26 with blocks of 8 sits 2 pixels into its block, so the block starts 2 left.
     const half = Math.floor(PATCH / 2);
     expect(effectWindow("pixelate", 8, 26, 40)).toEqual({
       left: half - 2,

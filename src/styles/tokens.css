@@ -6,7 +6,7 @@
  */
 
 :root {
-  /* Color */
+  /* ========== COLOR ========== */
   --table: #e6eaee; /* the page, a light table */
   --sheet: #f7f8f9; /* panels laid on it */
   --ink: #141b21;
@@ -17,8 +17,8 @@
   --peak-soft: #f5dceb;
   --on-peak: #ffffff;
 
-  /* Type */
-  /* Hebrew letters come from IBM Plex Sans Hebrew, which has no Latin of its own */
+  /* ========== TYPE ========== */
+  /* Hebrew letters come from IBM Plex Sans Hebrew, which has no Latin of its own. */
   --font-body:
     "Schibsted Grotesk Variable", "IBM Plex Sans Hebrew", system-ui, sans-serif;
   --font-code:
@@ -30,7 +30,7 @@
   --step-2: 1.75rem;
   --step-3: clamp(2.1rem, 1.5rem + 2.2vw, 3.25rem);
 
-  /* Shape */
+  /* ========== SHAPE ========== */
   --radius-s: 6px;
   --radius-m: 10px;
   --gutter: clamp(16px, 4vw, 40px);

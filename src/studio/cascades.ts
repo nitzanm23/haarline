@@ -9,7 +9,7 @@
 import { t } from "../i18n";
 import type { Attempt } from "../python/protocol";
 
-/** The cascades in the order detect.py runs them */
+/** The cascades in the order detect.py runs them. */
 export const CASCADES = [
   "haarcascade_frontalcatface.xml",
   "haarcascade_frontalcatface_extended.xml",
@@ -17,7 +17,7 @@ export const CASCADES = [
   "haarcascade_profileface.xml",
 ];
 
-/** A cascade's name as a person reads it, in the page's language */
+/** A cascade's name as a person reads it, in the page's language. */
 export const cascadeName = (file: string): string =>
   t().cascades.names[file] ?? file;
 
@@ -29,7 +29,7 @@ export interface Row {
   text: string;
 }
 
-/** What each row says once the search is done. The cascade detect.py chose is "found" */
+/** What each row says once the search is done. The cascade detect.py chose is "found". */
 export function resultRows(attempts: Attempt[], chosen: string | null): Row[] {
   const text = t();
   return CASCADES.map((file) => {
@@ -45,7 +45,7 @@ export function resultRows(attempts: Attempt[], chosen: string | null): Row[] {
   });
 }
 
-/** The cascade list before and during a search: every row waiting, or searching */
+/** The cascade list before and during a search: every row waiting, or searching. */
 export const waitingRows = (state: "waiting" | "searching"): Row[] =>
   CASCADES.map((file) => ({
     label: cascadeName(file),
@@ -53,7 +53,7 @@ export const waitingRows = (state: "waiting" | "searching"): Row[] =>
     text: state === "searching" ? t().cascades.searching : t().cascades.waiting,
   }));
 
-/** The note under the list once the search is done */
+/** The note under the list once the search is done. */
 export function summary(
   found: number,
   cascade: string | null,
@@ -63,6 +63,7 @@ export function summary(
   return t().cascades.summary(cascadeName(cascade), found, hits);
 }
 
+/** The face search on screen: the hunting marks, then each cascade's result. */
 export class CascadeList {
   constructor(private list: HTMLOListElement) {
     this.render(waitingRows("waiting"));
@@ -85,7 +86,7 @@ export class CascadeList {
     );
   }
 
-  /** Fills the rows in one by one. Resolves when the last row is shown */
+  /** Fills the rows in one by one. Resolves when the last row is shown. */
   async reveal(rows: Row[], stepMs: number) {
     for (let visible = 1; visible <= rows.length; visible++) {
       this.render(rows, visible);
