@@ -107,6 +107,6 @@ def test_canvas_pixels_can_be_searched_for_faces() -> None:
     rgba = np.concatenate([image, alpha], axis=2)
     found = detect_rgba(rgba.tobytes(), image.shape[1], image.shape[0])
     assert found["cascade"] == "haarcascade_frontalcatface_extended.xml"
-    assert len(found["boxes"]) == 1  # type: ignore[arg-type]
+    assert len(found["boxes"]) == 1
     with pytest.raises(ValueError, match="does not match"):
         detect_rgba(b"\x00" * 8, 4, 4)

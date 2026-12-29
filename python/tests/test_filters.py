@@ -7,7 +7,9 @@ import pytest
 from PIL import Image
 
 from haarline import EFFECTS, Box, apply_effect, box_blur, pixelate, target_mask
+from haarline.filters import Effect
 from haarline.reference import apply_effect_loops
+from haarline.regions import Target
 
 SAMPLES = Path(__file__).parents[2] / "samples"
 
@@ -21,18 +23,18 @@ def cat() -> np.ndarray:
 
 @pytest.mark.parametrize("effect", EFFECTS)
 @pytest.mark.parametrize("target", ["inside", "outside"])
-def test_array_version_matches_the_loops(cat: np.ndarray, effect: str, target: str) -> None:
-    mask = target_mask(cat.shape, [Box(10, 8, 20, 17)], target)  # type: ignore[arg-type]
+def test_array_version_matches_the_loops(cat: np.ndarray, effect: Effect, target: Target) -> None:
+    mask = target_mask(cat.shape, [Box(10, 8, 20, 17)], target)
     setting = {"blur": 7, "pixelate": 6, "negative": None, "brightness": -40}[effect]
-    fast = apply_effect(cat, mask, effect, setting)  # type: ignore[arg-type]
-    slow = apply_effect_loops(cat, mask, effect, setting)  # type: ignore[arg-type]
+    fast = apply_effect(cat, mask, effect, setting)
+    slow = apply_effect_loops(cat, mask, effect, setting)
     np.testing.assert_array_equal(fast, slow)
 
 
 @pytest.mark.parametrize("effect", EFFECTS)
-def test_pixels_outside_the_mask_never_change(cat: np.ndarray, effect: str) -> None:
+def test_pixels_outside_the_mask_never_change(cat: np.ndarray, effect: Effect) -> None:
     mask = target_mask(cat.shape, [Box(5, 5, 12, 12)], "inside")
-    result = apply_effect(cat, mask, effect)  # type: ignore[arg-type]
+    result = apply_effect(cat, mask, effect)
     np.testing.assert_array_equal(result[~mask], cat[~mask])
 
 
@@ -74,10 +76,10 @@ def test_brightness_stops_at_0_and_255() -> None:
     ("effect", "setting"),
     [("blur", 4), ("blur", 1), ("pixelate", 1), ("brightness", 300), ("blur", True)],
 )
-def test_bad_settings_are_refused(cat: np.ndarray, effect: str, setting: int) -> None:
+def test_bad_settings_are_refused(cat: np.ndarray, effect: Effect, setting: int) -> None:
     mask = np.ones(cat.shape[:2], dtype=bool)
     with pytest.raises(ValueError):
-        apply_effect(cat, mask, effect, setting)  # type: ignore[arg-type]
+        apply_effect(cat, mask, effect, setting)
 
 
 def test_bad_images_and_masks_are_refused(cat: np.ndarray) -> None:

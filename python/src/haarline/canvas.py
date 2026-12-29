@@ -7,6 +7,7 @@ so the alpha byte is dropped on the way in and set back to fully opaque on the w
 from __future__ import annotations
 
 import time
+from typing import TypedDict
 
 import numpy as np
 
@@ -64,9 +65,15 @@ def compare_rgba(
     return (middle - start) * 1000, (end - middle) * 1000, bool(np.array_equal(slow, fast))
 
 
-def detect_rgba(
-    pixels: bytes | bytearray | memoryview, width: int, height: int
-) -> dict[str, object]:
+class CanvasDetection(TypedDict):
+    """What detect_rgba hands the page: boxes as [x, y, width, height], and every attempt."""
+
+    boxes: list[list[int]]
+    cascade: str | None
+    attempts: list[list[str | int | float]]
+
+
+def detect_rgba(pixels: bytes | bytearray | memoryview, width: int, height: int) -> CanvasDetection:
     """Find faces in canvas pixels. Returns plain values the page can read as JSON."""
     # Imported here, since OpenCV is loaded into the page only when faces are first searched for.
     from .detect import detect_faces
