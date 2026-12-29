@@ -122,6 +122,10 @@ flowchart LR
 | `src/studio/` | The boxes, the cascade list, the loupe, the race bars, the camera, the settings   | Browser                |
 | `scripts/`    | The Hebrew page, the Python runtime for the page, the sample photos, build checks | Node.js, Python        |
 
+### Why the page has no UI framework
+
+The website is one page: the photo, drawn on canvases with its boxes over it, a loupe, the race bars and a handful of controls. Plain TypeScript keeps it light and starts it fast, and a framework such as React would add weight without making anything simpler. An app with many screens, forms and shared state is where React pays off, as in [MaskLight](https://github.com/nitzanm23/masklight#moving-the-editor-to-react-130) from 1.3.0.
+
 ---
 
 ## 🧪 Testing
