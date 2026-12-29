@@ -241,7 +241,7 @@ The first run downloads Pyodide's NumPy and OpenCV wheels from jsDelivr into `pu
 
 ### CI & deployment
 
-Every push and pull request runs [`ci.yml`](.github/workflows/ci.yml) with two jobs. The Python job runs Ruff, mypy, pytest, and the notebook from top to bottom, and checks that `src/samples.json` matches the photos in `samples/`. The site job runs `npm run check`, the production build with `DEPLOY_BASE=/haarline/`, `html-validate`, and Lighthouse CI. Pushes to `main` that pass both publish that same `dist/` folder to GitHub Pages. Dependabot opens grouped monthly updates for npm, pip, and the workflow's actions.
+Every push and pull request runs [`ci.yml`](.github/workflows/ci.yml) with two jobs. The Python job runs Ruff, mypy, pytest, and the notebook from top to bottom, and checks that `src/samples.json` matches the photos in `samples/`. The site job runs `npm run check`, the production build with `DEPLOY_BASE=/haarline/`, `html-validate`, and Lighthouse CI, which fails the run if Accessibility, Best Practices, or SEO drop below 95, if Performance drops below 80 on the median of three runs, or if a page's JavaScript outgrows its budget. Pushes to `main` that pass both publish that same `dist/` folder to GitHub Pages. Dependabot opens grouped monthly updates for npm, pip, and the workflow's actions.
 
 ---
 
