@@ -2,7 +2,7 @@
  * HaarLine: the studio.
  *
  * Loads a photo, asks Python to find the faces with OpenCV, and sends a job to Python whenever the
- * photo, the boxes, the target, the effect or its setting changes. Only one effect job runs at a
+ * photo, the boxes, the target, the effect, or its setting changes. Only one effect job runs at a
  * time. Changes made while it runs are merged into the next one, so a dragged slider never builds
  * a queue.
  *
@@ -49,7 +49,7 @@ export interface AppDeps {
 /** The size of the photo copy the loop version is timed on. */
 const RACE_SIDE = 320;
 
-/** Starts the studio with its page, its Python and its photo loader, passed in for the tests. */
+/** Starts the studio with its page, its Python, and its photo loader, passed in for the tests. */
 export function startApp({
   doc,
   python,

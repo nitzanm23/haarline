@@ -1,7 +1,7 @@
 /**
  * HaarLine: geometry tests.
  *
- * Drawing, moving, resizing and scaling boxes.
+ * Drawing, moving, resizing, and scaling boxes.
  */
 
 import { describe, expect, it } from "vitest";

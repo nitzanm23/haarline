@@ -1,6 +1,6 @@
 """The bridge to the website, where the browser hands over a canvas's pixels.
 
-A canvas stores four bytes per pixel: red, green, blue and alpha. The effects work on three,
+A canvas stores four bytes per pixel: red, green, blue, and alpha. The effects work on three,
 so the alpha byte is dropped on the way in and set back to fully opaque on the way out.
 """
 

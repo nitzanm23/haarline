@@ -51,7 +51,7 @@ export function explain(
   return text.brightness(setting ?? 0);
 }
 
-/** The red, green and blue values of the pixel at index, as the loupe prints them. */
+/** The red, green, and blue values of the pixel at index, as the loupe prints them. */
 export const rgb = (data: Uint8ClampedArray, index: number) =>
   `${data[index]}, ${data[index + 1]}, ${data[index + 2]}`;
 

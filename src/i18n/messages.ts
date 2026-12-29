@@ -2,7 +2,7 @@
  * HaarLine: the words the studio writes while it runs, in English and Hebrew.
  *
  * The page's fixed text lives in index.html (English) and page-he.ts (Hebrew). This file holds
- * what the script writes: the status line, the cascade rows, the loupe, the race and the errors.
+ * what the script writes: the status line, the cascade rows, the loupe, the race, and the errors.
  * Messages that take values are functions, so TypeScript checks that both languages take the
  * same values and that neither misses one. Numbers are formatted for the language.
  */
