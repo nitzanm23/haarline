@@ -12,7 +12,7 @@
 
 import { t } from "./i18n";
 import type { Python } from "./python/client";
-import type { Effect, Job, Target } from "./python/protocol";
+import type { Job, Target } from "./python/protocol";
 import samples from "./samples.json";
 import { Camera } from "./studio/camera";
 import {
@@ -31,13 +31,9 @@ import {
 } from "./studio/geometry";
 import { Loupe } from "./studio/loupe";
 import { type Photo, downloadName, shrink } from "./studio/photo";
-import { fill, replayTimes, verdict } from "./studio/race";
-import {
-  EFFECTS,
-  effectInfo,
-  effectWord,
-  settingText,
-} from "./studio/settings";
+import { EffectPicker } from "./studio/effect-picker";
+import { RacePanel } from "./studio/race-panel";
+import { SamplePicker } from "./studio/sample-picker";
 import { Stage } from "./studio/stage";
 
 export interface AppDeps {
@@ -69,32 +65,21 @@ export function startApp({
   const detectButton = $<HTMLButtonElement>("detect");
   const raceButton = $<HTMLButtonElement>("race");
   const download = $<HTMLButtonElement>("download");
-  const settingBox = $<HTMLDivElement>("setting");
-  const settingLabel = $<HTMLLabelElement>("setting-label");
-  const settingInput = $<HTMLInputElement>("setting-value");
-  const settingOut = $<HTMLOutputElement>("setting-out");
   const splitInput = $<HTMLInputElement>("split-value");
   const splitOut = $<HTMLOutputElement>("split-out");
   const loupeToggle = $<HTMLButtonElement>("loupe-toggle");
   const hunt = $<HTMLDivElement>("hunt");
   const code = $<HTMLElement>("code").firstElementChild as HTMLElement;
-  const samplesBox = $<HTMLDivElement>("samples");
   const cascades = new CascadeList($<HTMLOListElement>("cascades"));
 
   // --- State ---
   let photo: Photo | null = null;
   let result: ImageData | null = null;
   let target: Target = "outside";
-  let effect: Effect = "blur";
   let split = 50;
   let versions = "";
   let opencvReady = false;
   let searchWaiting = false;
-  const settings = new Map(
-    EFFECTS.map((info) => [info.effect, info.setting?.start ?? 0]),
-  );
-  const settingFor = (e: Effect) =>
-    effectInfo(e).setting ? (settings.get(e) ?? null) : null;
 
   const setStatus = (text: string, error = false) => {
     statusLine.textContent = text;
@@ -140,7 +125,7 @@ export function startApp({
     // A copy, since the buffer moves to the worker and the original is still shown.
     pixels: copyPixels(source),
     boxes: boxes.map(toTuple),
-    effect,
+    effect: picker.effect,
     target,
     setting,
   });
@@ -164,8 +149,8 @@ export function startApp({
     }
     running = true;
     const source = photo;
-    const setting = settingFor(effect);
-    const call = pythonCall(boxes, target, effect, setting);
+    const setting = picker.setting();
+    const call = pythonCall(boxes, target, picker.effect, setting);
     try {
       const applied = await python.apply(makeJob(source, boxes, setting));
       if (source === photo) {
@@ -259,41 +244,23 @@ export function startApp({
     await findFaces();
   }
 
-  for (const [index, sample] of samples.entries()) {
-    const label = doc.createElement("label");
-    label.className = "sample";
-    label.innerHTML = `<input type="radio" name="sample" value="${sample.id}" />
-      <img src="${base}samples/${sample.id}-thumb.webp" alt="" width="80" height="80"
-        loading="${index === 0 ? "eager" : "lazy"}" />
-      <span></span>`;
-    label.lastElementChild!.textContent =
-      t().samples[sample.id] ?? sample.label;
-    samplesBox.append(label);
-  }
+  const samplePicker = new SamplePicker(
+    $<HTMLDivElement>("samples"),
+    samples,
+    base,
+    (id) => void useSample(id),
+  );
 
   async function useSample(id: string) {
-    const sample = samples.find((s) => s.id === id) ?? samples[0]!;
-    const radio = samplesBox.querySelector<HTMLInputElement>(
-      `input[value="${sample.id}"]`,
-    );
-    if (radio) radio.checked = true;
+    const sample = samplePicker.select(id);
     const blob = await fetchBlob(`${base}samples/${sample.id}.webp`);
     await usePhoto(await loadPhoto(blob, sample.id));
   }
 
-  samplesBox.addEventListener("change", (event) => {
-    void useSample((event.target as HTMLInputElement).value);
-  });
-
-  const clearSamples = () => {
-    for (const radio of samplesBox.querySelectorAll("input"))
-      radio.checked = false;
-  };
-
   async function openFile(file: Blob, name: string) {
     try {
       const next = await loadPhoto(file, name);
-      clearSamples();
+      samplePicker.clear();
       await usePhoto(next);
     } catch {
       foundNote.textContent = t().unreadable;
@@ -332,41 +299,16 @@ export function startApp({
     void run();
   });
 
-  const effectsBox = $<HTMLDivElement>("effects");
-  for (const info of EFFECTS) {
-    const label = doc.createElement("label");
-    label.innerHTML = `<input type="radio" name="effect" value="${info.effect}"
-      ${info.effect === effect ? "checked" : ""} /><span></span>`;
-    label.lastElementChild!.textContent = effectWord(info.label);
-    effectsBox.append(label);
-  }
-
-  function showSetting() {
-    const info = effectInfo(effect).setting;
-    settingBox.hidden = !info;
-    if (!info) return;
-    const value = settings.get(effect) ?? info.start;
-    settingLabel.textContent = effectWord(info.label);
-    settingInput.min = String(info.min);
-    settingInput.max = String(info.max);
-    settingInput.step = String(info.step);
-    settingInput.value = String(value);
-    settingOut.textContent = settingText(effect, value);
-  }
-
-  effectsBox.addEventListener("change", (event) => {
-    effect = (event.target as HTMLInputElement).value as Effect;
-    showSetting();
-    void run();
-  });
-
-  settingInput.addEventListener("input", () => {
-    const value = Number(settingInput.value);
-    settings.set(effect, value);
-    settingOut.textContent = settingText(effect, value);
-    void run();
-  });
-  showSetting();
+  const picker = new EffectPicker(
+    {
+      effects: $<HTMLDivElement>("effects"),
+      settingBox: $<HTMLDivElement>("setting"),
+      settingLabel: $<HTMLLabelElement>("setting-label"),
+      settingInput: $<HTMLInputElement>("setting-value"),
+      settingOut: $<HTMLOutputElement>("setting-out"),
+    },
+    () => void run(),
+  );
 
   // --- Loupe ---
   const loupe = new Loupe(
@@ -401,8 +343,8 @@ export function startApp({
       afterCanvas: $<HTMLCanvasElement>("after"),
       before: photo.pixels,
       after: result ?? photo.pixels,
-      effect,
-      setting: settingFor(effect),
+      effect: picker.effect,
+      setting: picker.setting(),
       changed: result !== null && (target === "inside") === inside,
     });
   }
@@ -413,55 +355,27 @@ export function startApp({
       if (!blob || !photo) return;
       const link = doc.createElement("a");
       link.href = URL.createObjectURL(blob);
-      link.download = downloadName(photo.name, effect);
+      link.download = downloadName(photo.name, picker.effect);
       link.click();
       setTimeout(() => URL.revokeObjectURL(link.href), 1000);
     }, "image/png");
   });
 
   // --- Loops or arrays ---
+  const race = new RacePanel(doc, reduceMotion);
   raceButton.addEventListener("click", async () => {
     if (!photo || stage.current.length === 0) {
-      $("race-verdict").textContent = t().race.needBox;
+      race.refuse();
       return;
     }
     raceButton.disabled = true;
-    const loopsBar = $("lane-loops");
-    const arraysBar = $("lane-arrays");
-    const loopsTime = $("time-loops");
-    const arraysTime = $("time-arrays");
-    for (const bar of [loopsBar, arraysBar]) bar.style.transform = "scaleX(0)";
-    loopsTime.textContent = arraysTime.textContent = t().race.running;
-    $("race-verdict").textContent = "";
     const small = shrink(photo, RACE_SIDE);
     const smallBoxes = stage.current.map((box) => scaleBox(box, photo!, small));
-    try {
-      const timed = await python.compare(
-        makeJob(small, smallBoxes, settingFor(effect)),
-      );
-      const replay = replayTimes(timed.loopMs, timed.arrayMs);
-      loopsTime.textContent = arraysTime.textContent = "";
-      await Promise.all([
-        fill(arraysBar, replay.share, replay.arrays, reduceMotion).then(() => {
-          arraysTime.textContent = t().ms(timed.arrayMs, 1);
-        }),
-        fill(loopsBar, 1, replay.loops, reduceMotion).then(() => {
-          loopsTime.textContent = t().ms(timed.loopMs);
-        }),
-      ]);
-      $("race-verdict").textContent = verdict(
-        timed.loopMs,
-        timed.arrayMs,
-        timed.same,
-        small.width * small.height,
-      );
-    } catch (error) {
-      loopsTime.textContent =
-        error instanceof Error ? error.message : String(error);
-      arraysTime.textContent = "";
-    } finally {
-      raceButton.disabled = false;
-    }
+    await race.run(
+      () => python.compare(makeJob(small, smallBoxes, picker.setting())),
+      small.width * small.height,
+    );
+    raceButton.disabled = false;
   });
 
   // --- Start ---

@@ -109,7 +109,7 @@ flowchart LR
     package["python/src/haarline<br/>effects, masks, detection"] --> cli["haarline<br/>command line"]
     package --> worker["src/python/worker.ts<br/>Pyodide, NumPy, OpenCV"]
     worker --> app["src/app.ts<br/>photo, faces, controls"]
-    app --> studio["src/studio/<br/>stage, cascades, loupe, race"]
+    app --> studio["src/studio/<br/>stage, pickers, cascades, loupe, race"]
 ```
 
 | Part          | Responsibility                                                                    | Runs on                |
@@ -119,7 +119,7 @@ flowchart LR
 | `src/python/` | The Web Worker that starts Pyodide and runs the package, and the page's client    | Browser                |
 | `src/i18n/`   | The page language, the Hebrew page text, and the messages the studio writes       | Browser, build         |
 | `src/app.ts`  | Wires the photo, the face search, the controls, the loupe, and the race           | Browser                |
-| `src/studio/` | The boxes, the cascade list, the loupe, the race bars, the camera, the settings   | Browser                |
+| `src/studio/` | The boxes, the effect and sample pickers, the cascade list, the loupe, the race   | Browser                |
 | `scripts/`    | The Hebrew page, the Python runtime for the page, the sample photos, build checks | Node.js, Python        |
 
 ### Why the page has no UI framework
@@ -186,7 +186,7 @@ haarline/
 │   ├── app.ts              # the studio: photo, faces, controls, loupe, race
 │   ├── i18n/               # the page language, the Hebrew page text, the studio's messages
 │   ├── python/             # the Pyodide worker, its messages, and the client
-│   ├── studio/             # stage, cascades, loupe, race, camera, settings, photo loading
+│   ├── studio/             # stage, effect and sample pickers, cascades, loupe, race, camera, settings, photos
 │   ├── styles/             # tokens, base, studio
 │   └── samples.json        # the sample photos and their sizes (generated)
 ├── scripts/                # hebrew-page.ts, prepare-python.mjs, lazy-memory.mjs, prepare_samples.py, verify-build.mjs
