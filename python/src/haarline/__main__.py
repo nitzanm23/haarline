@@ -37,7 +37,7 @@ def main(argv: list[str] | None = None) -> int:
         default="outside",
         help="change the face (inside) or the rest of the photo (outside)",
     )
-    parser.add_argument("--setting", type=int, help="blur size, block size or brightness amount")
+    parser.add_argument("--setting", type=int, help="blur size, block size, or brightness amount")
     parser.add_argument(
         "--box",
         type=parse_box,

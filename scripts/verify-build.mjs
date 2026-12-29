@@ -117,5 +117,5 @@ for (const font of [
   );
 
 console.log(
-  "Build verified: page, assets, samples, Python runtime and fonts are all there.",
+  "Build verified: page, assets, samples, Python runtime, and fonts are all there.",
 );

@@ -2,7 +2,7 @@
   "name": "haarline",
   "version": "1.0.0",
   "private": true,
-  "description": "Keep the face sharp and blur, pixelate, invert or brighten the rest of a photo, with a Python package that runs in the browser through Pyodide.",
+  "description": "Keep the face sharp and blur, pixelate, invert, or brighten the rest of a photo, with a Python package that runs in the browser through Pyodide.",
   "license": "MIT",
   "author": "NM Dev · Nitzan Mizrachi (https://nm-dev.com)",
   "type": "module",

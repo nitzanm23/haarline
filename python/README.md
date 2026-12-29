@@ -1,6 +1,6 @@
 # haarline
 
-Blur, pixelate, invert or brighten the background of a photo and keep the face, or the other way
+Blur, pixelate, invert, or brighten the background of a photo and keep the face, or the other way
 around. Part of [HaarLine](https://github.com/nitzanm23/haarline).
 
 ```bash

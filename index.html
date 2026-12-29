@@ -2,7 +2,7 @@
 <html lang="en">
   <!--
     HaarLine: face-aware photo effects, with Python running in the page (portfolio demo).
-    Sections: Masthead, Studio (the photo, the face search and the controls), The call that ran,
+    Sections: Masthead, Studio (the photo, the face search, and the controls), The call that ran,
       Loops or arrays, One package in three places, Footer.
     src/main.ts starts the Python worker (src/python/worker.ts) and the Menu button on narrow
       screens (src/menu.ts), and src/app.ts runs the studio.
@@ -31,7 +31,7 @@
     <meta
       name="description"
       data-i18n-attr="content:meta.description"
-      content="HaarLine finds the face in a photo with OpenCV and blurs, pixelates, inverts or brightens everything around it, with a Python package that runs in your browser."
+      content="HaarLine finds the face in a photo with OpenCV and blurs, pixelates, inverts, or brightens everything around it, with a Python package that runs in your browser."
     />
     <meta name="author" content="NM Dev · Nitzan Mizrachi" />
     <meta name="theme-color" content="#e6eaee" />
@@ -459,7 +459,7 @@ haarline dog.jpg out.png --effect pixelate</code></pre>
           <li>
             <h3 data-i18n="places.page">This page</h3>
             <p data-i18n="places.pageText">
-              Pyodide runs Python 3.14, NumPy and OpenCV in WebAssembly. OpenCV
+              Pyodide runs Python 3.14, NumPy, and OpenCV in WebAssembly. OpenCV
               loads once, the first time faces are searched for, and every photo
               stays on your device.
             </p>

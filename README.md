@@ -124,7 +124,7 @@ flowchart LR
 
 ### Why the page has no UI framework
 
-The website is one page: the photo, drawn on canvases with its boxes over it, a loupe, the race bars and a handful of controls. Plain TypeScript keeps it light and starts it fast, and a framework such as React would add weight without making anything simpler. An app with many screens, forms and shared state is where React pays off, as in [MaskLight](https://github.com/nitzanm23/masklight#moving-the-editor-to-react-130) from 1.3.0.
+The website is one page: the photo, drawn on canvases with its boxes over it, a loupe, the race bars, and a handful of controls. Plain TypeScript keeps it light and starts it fast, and a framework such as React would add weight without making anything simpler. An app with many screens, forms, and shared state is where React pays off, as in [MaskLight](https://github.com/nitzanm23/masklight#moving-the-editor-to-react-130) from 1.3.0.
 
 ---
 
@@ -146,7 +146,7 @@ npm test               # the page, and the package inside Pyodide
 | `tests/lazy-memory.test.ts`           | The change to Pyodide's shared memory, made against the real Pyodide file                                                                                           |
 | `tests/page.test.ts`                  | The real studio in happy-dom with a fake Python: detection, an upload with no face, removing a box, the call, links                                                 |
 | `tests/i18n.test.ts`                  | The Hebrew page: every key translated, right to left, canonical and `hreflang`, links one folder up. The first visit script, the Hebrew messages, the font preloads |
-| `tests/menu.test.ts`                  | The Menu button on narrow screens: hidden without the script, opens with focus on the first link, closes on Escape, a link or a click outside                       |
+| `tests/menu.test.ts`                  | The Menu button on narrow screens: hidden without the script, opens with focus on the first link, closes on Escape, a link, or a click outside                      |
 | `tests/studio.test.ts`                | The cascade order matches `detect.py`, the cascade rows, the loupe text, the race bars and verdict                                                                  |
 | `tests/geometry.test.ts`              | Drawing, moving, resizing, and scaling boxes                                                                                                                        |
 | `tests/settings.test.ts`              | The page's settings match the package's, and the sample photos                                                                                                      |
@@ -162,7 +162,7 @@ CI also runs Ruff, mypy in strict mode, and the whole notebook from top to botto
 - **pytest**, **Ruff**, and **mypy** (strict)
 - **Pyodide 314** (Python 3.14 in WebAssembly) with **NumPy 2.4** and **OpenCV 4.11**, in a Web Worker
 - **TypeScript 6.0 (strict)** and **Vite 8**, with no UI framework
-- **Fonts:** Schibsted Grotesk, IBM Plex Sans Hebrew and JetBrains Mono, self-hosted with Fontsource
+- **Fonts:** Schibsted Grotesk, IBM Plex Sans Hebrew, and JetBrains Mono, self-hosted with Fontsource
 - **Vitest** with **happy-dom**, **ESLint 10 + typescript-eslint**, **Prettier**
 - **GitHub Actions:** Python checks, the notebook run, site checks, HTML validation, Lighthouse CI, and GitHub Pages deployment
 
@@ -181,7 +181,7 @@ haarline/
 ├── samples/                # the original sample photos
 ├── index.html              # the page: masthead, studio, the call that ran, loops or arrays
 ├── src/
-│   ├── main.ts             # entry point: starts the worker, the studio and the menu
+│   ├── main.ts             # entry point: starts the worker, the studio, and the menu
 │   ├── menu.ts             # the Menu button on narrow screens
 │   ├── app.ts              # the studio: photo, faces, controls, loupe, race
 │   ├── i18n/               # the page language, the Hebrew page text, the studio's messages
@@ -193,7 +193,7 @@ haarline/
 ├── tests/                  # Vitest tests
 ├── docs/                   # demo GIF, screenshots, signatures
 ├── public/                 # logo, icons, sample photos, social preview, manifest, sitemap
-└── .github/                # CI workflow, Dependabot, html-validate and Lighthouse settings
+└── .github/                # CI workflow, Dependabot, html-validate, and Lighthouse settings
 ```
 
 ---
@@ -287,7 +287,7 @@ Every push and pull request runs [`ci.yml`](.github/workflows/ci.yml) with two j
 - **Artwork:** The logo and icons are my own design.
 - **Sample photos:** The dog, the cat, the portrait, and the astronaut are AI-generated images of my own, made for this project. No real person is shown.
 - **Libraries:** NumPy (BSD), OpenCV and its Haar cascades (Apache 2.0 and BSD, loaded from the OpenCV package, not copied here), Pillow (MIT-CMU), Pyodide and its NumPy and OpenCV builds (MPL 2.0, with each package's own license). One line of Pyodide is changed at build time by `scripts/lazy-memory.mjs`.
-- **Fonts:** Schibsted Grotesk, IBM Plex Sans Hebrew and JetBrains Mono (OFL 1.1, self-hosted with [Fontsource](https://fontsource.org/)).
+- **Fonts:** Schibsted Grotesk, IBM Plex Sans Hebrew, and JetBrains Mono (OFL 1.1, self-hosted with [Fontsource](https://fontsource.org/)).
 - **License:** My own code is released under the [MIT License](LICENSE). Third-party assets above keep their own terms.
 
 ---

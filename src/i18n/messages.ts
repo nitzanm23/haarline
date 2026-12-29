@@ -160,7 +160,7 @@ export const en: Messages = {
     missing: "No camera could be opened. Upload a photo instead.",
   },
   unreadable:
-    "That file could not be opened as a photo. Try a JPEG, PNG or WebP.",
+    "That file could not be opened as a photo. Try a JPEG, PNG, or WebP.",
   box: {
     remove: (index) => `Remove box ${index}`,
     label: (index, width, height, x, y) =>
