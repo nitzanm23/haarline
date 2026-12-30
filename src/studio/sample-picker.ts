@@ -2,7 +2,7 @@
  * HaarLine: the sample photos.
  *
  * A row of radio buttons with a thumbnail for each sample. Picking one asks the studio to open
- * it; opening the user's own photo clears the choice.
+ * it. Opening the user's own photo clears the choice.
  */
 
 import { t } from "../i18n";
@@ -13,6 +13,7 @@ export interface Sample {
   label: string;
 }
 
+/** The sample radios: which one is checked, and what to call when that changes. */
 export class SamplePicker {
   /** Draws a radio and a thumbnail for each sample, and calls `onPick` with the chosen id. */
   constructor(

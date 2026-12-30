@@ -17,6 +17,7 @@ export interface EffectPickerParts {
   settingOut: HTMLOutputElement;
 }
 
+/** The chosen effect and the setting each effect was left on. */
 export class EffectPicker {
   /** The chosen effect. */
   effect: Effect = "blur";

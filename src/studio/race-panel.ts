@@ -15,6 +15,7 @@ export interface RaceResult {
   same: boolean;
 }
 
+/** The race on the page: two lanes, two times, and a verdict. */
 export class RacePanel {
   private readonly $: (id: string) => HTMLElement;
 
@@ -30,7 +31,7 @@ export class RacePanel {
     this.$("race-verdict").textContent = t().race.needBox;
   }
 
-  /** Runs `time` and replays its result on `pixels` pixels; a failure is shown in the lanes. */
+  /** Runs `time` and replays its result on `pixels` pixels. A failure is shown in the lanes. */
   async run(time: () => Promise<RaceResult>, pixels: number): Promise<void> {
     const loopsBar = this.$("lane-loops");
     const arraysBar = this.$("lane-arrays");
